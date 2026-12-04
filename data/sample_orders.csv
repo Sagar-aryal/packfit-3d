@@ -1,0 +1,473 @@
+order_id,item_id,name,length,width,height,weight,fragile
+ORD-1001,ITM-0001,Wireless Headphones,19,16,8,0.45,True
+ORD-1001,ITM-0002,Cotton Hoodie,28,22,6,0.65,False
+ORD-1001,ITM-0003,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1002,ITM-0004,Skincare Serum Set,15,11,6,0.35,True
+ORD-1002,ITM-0005,Desk LED Lamp,26,15,14,0.9,True
+ORD-1002,ITM-0006,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1003,ITM-0007,Wireless Headphones,19,16,8,0.45,True
+ORD-1003,ITM-0008,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1004,ITM-0009,Wireless Headphones,19,16,8,0.45,True
+ORD-1004,ITM-0010,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1005,ITM-0011,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1005,ITM-0012,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1005,ITM-0013,Board Game Box,30,30,7,1.35,False
+ORD-1006,ITM-0014,Wireless Headphones,19,16,8,0.45,True
+ORD-1006,ITM-0015,Running Shoes Box,33,21,13,1.2,False
+ORD-1006,ITM-0016,Skincare Serum Set,15,11,6,0.35,True
+ORD-1007,ITM-0017,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1007,ITM-0018,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1008,ITM-0019,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1008,ITM-0020,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1009,ITM-0021,Board Game Box,30,30,7,1.35,False
+ORD-1009,ITM-0022,Running Shoes Box,33,21,13,1.2,False
+ORD-1009,ITM-0023,Skincare Serum Set,15,11,6,0.35,True
+ORD-1009,ITM-0024,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1010,ITM-0025,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1010,ITM-0026,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1010,ITM-0027,Running Shoes Box,33,21,13,1.2,False
+ORD-1010,ITM-0028,Board Game Box,30,30,7,1.35,False
+ORD-1010,ITM-0029,Desk LED Lamp,26,15,14,0.9,True
+ORD-1011,ITM-0030,Skincare Serum Set,15,11,6,0.35,True
+ORD-1011,ITM-0031,Wireless Headphones,19,16,8,0.45,True
+ORD-1012,ITM-0032,Cotton Hoodie,28,22,6,0.65,False
+ORD-1013,ITM-0033,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1014,ITM-0034,Cotton Hoodie,28,22,6,0.65,False
+ORD-1015,ITM-0035,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1015,ITM-0036,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1015,ITM-0037,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1016,ITM-0038,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1016,ITM-0039,Board Game Box,30,30,7,1.35,False
+ORD-1017,ITM-0040,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1017,ITM-0041,Skincare Serum Set,15,11,6,0.35,True
+ORD-1017,ITM-0042,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1018,ITM-0043,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1018,ITM-0044,Board Game Box,30,30,7,1.35,False
+ORD-1019,ITM-0045,Skincare Serum Set,15,11,6,0.35,True
+ORD-1019,ITM-0046,Desk LED Lamp,26,15,14,0.9,True
+ORD-1020,ITM-0047,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1020,ITM-0048,Wireless Headphones,19,16,8,0.45,True
+ORD-1020,ITM-0049,Cotton Hoodie,28,22,6,0.65,False
+ORD-1021,ITM-0050,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1021,ITM-0051,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1022,ITM-0052,Cotton Hoodie,28,22,6,0.65,False
+ORD-1022,ITM-0053,Board Game Box,30,30,7,1.35,False
+ORD-1022,ITM-0054,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1022,ITM-0055,Desk LED Lamp,26,15,14,0.9,True
+ORD-1023,ITM-0056,Cotton Hoodie,28,22,6,0.65,False
+ORD-1023,ITM-0057,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1024,ITM-0058,Cotton Hoodie,28,22,6,0.65,False
+ORD-1024,ITM-0059,Board Game Box,30,30,7,1.35,False
+ORD-1025,ITM-0060,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1025,ITM-0061,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1025,ITM-0062,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1025,ITM-0063,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1026,ITM-0064,Wireless Headphones,19,16,8,0.45,True
+ORD-1027,ITM-0065,Board Game Box,30,30,7,1.35,False
+ORD-1028,ITM-0066,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1028,ITM-0067,Wireless Headphones,19,16,8,0.45,True
+ORD-1028,ITM-0068,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1029,ITM-0069,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1029,ITM-0070,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1029,ITM-0071,Desk LED Lamp,26,15,14,0.9,True
+ORD-1029,ITM-0072,Wireless Headphones,19,16,8,0.45,True
+ORD-1029,ITM-0073,Skincare Serum Set,15,11,6,0.35,True
+ORD-1030,ITM-0074,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1030,ITM-0075,Cotton Hoodie,28,22,6,0.65,False
+ORD-1030,ITM-0076,Board Game Box,30,30,7,1.35,False
+ORD-1031,ITM-0077,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1032,ITM-0078,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1032,ITM-0079,Desk LED Lamp,26,15,14,0.9,True
+ORD-1033,ITM-0080,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1033,ITM-0081,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1034,ITM-0082,Desk LED Lamp,26,15,14,0.9,True
+ORD-1034,ITM-0083,Cotton Hoodie,28,22,6,0.65,False
+ORD-1034,ITM-0084,Board Game Box,30,30,7,1.35,False
+ORD-1034,ITM-0085,Board Game Box,30,30,7,1.35,False
+ORD-1035,ITM-0086,Running Shoes Box,33,21,13,1.2,False
+ORD-1036,ITM-0087,Running Shoes Box,33,21,13,1.2,False
+ORD-1036,ITM-0088,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1037,ITM-0089,Cotton Hoodie,28,22,6,0.65,False
+ORD-1038,ITM-0090,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1039,ITM-0091,Running Shoes Box,33,21,13,1.2,False
+ORD-1039,ITM-0092,Cotton Hoodie,28,22,6,0.65,False
+ORD-1039,ITM-0093,Wireless Headphones,19,16,8,0.45,True
+ORD-1039,ITM-0094,Desk LED Lamp,26,15,14,0.9,True
+ORD-1040,ITM-0095,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1040,ITM-0096,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1040,ITM-0097,Wireless Headphones,19,16,8,0.45,True
+ORD-1040,ITM-0098,Running Shoes Box,33,21,13,1.2,False
+ORD-1040,ITM-0099,Running Shoes Box,33,21,13,1.2,False
+ORD-1041,ITM-0100,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1042,ITM-0101,Cotton Hoodie,28,22,6,0.65,False
+ORD-1042,ITM-0102,Desk LED Lamp,26,15,14,0.9,True
+ORD-1043,ITM-0103,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1043,ITM-0104,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1044,ITM-0105,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1044,ITM-0106,Cotton Hoodie,28,22,6,0.65,False
+ORD-1044,ITM-0107,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1045,ITM-0108,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1045,ITM-0109,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1045,ITM-0110,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1046,ITM-0111,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1047,ITM-0112,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1047,ITM-0113,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1048,ITM-0114,Board Game Box,30,30,7,1.35,False
+ORD-1049,ITM-0115,Desk LED Lamp,26,15,14,0.9,True
+ORD-1050,ITM-0116,Wireless Headphones,19,16,8,0.45,True
+ORD-1050,ITM-0117,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1050,ITM-0118,Skincare Serum Set,15,11,6,0.35,True
+ORD-1050,ITM-0119,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1051,ITM-0120,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1052,ITM-0121,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1052,ITM-0122,Running Shoes Box,33,21,13,1.2,False
+ORD-1053,ITM-0123,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1053,ITM-0124,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1053,ITM-0125,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1054,ITM-0126,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1054,ITM-0127,Skincare Serum Set,15,11,6,0.35,True
+ORD-1055,ITM-0128,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1055,ITM-0129,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1055,ITM-0130,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1056,ITM-0131,Desk LED Lamp,26,15,14,0.9,True
+ORD-1056,ITM-0132,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1057,ITM-0133,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1058,ITM-0134,Cotton Hoodie,28,22,6,0.65,False
+ORD-1058,ITM-0135,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1059,ITM-0136,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1059,ITM-0137,Desk LED Lamp,26,15,14,0.9,True
+ORD-1059,ITM-0138,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1059,ITM-0139,Wireless Headphones,19,16,8,0.45,True
+ORD-1060,ITM-0140,Desk LED Lamp,26,15,14,0.9,True
+ORD-1060,ITM-0141,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1060,ITM-0142,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1060,ITM-0143,Desk LED Lamp,26,15,14,0.9,True
+ORD-1060,ITM-0144,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1061,ITM-0145,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1061,ITM-0146,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1062,ITM-0147,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1063,ITM-0148,Cotton Hoodie,28,22,6,0.65,False
+ORD-1063,ITM-0149,Running Shoes Box,33,21,13,1.2,False
+ORD-1063,ITM-0150,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1063,ITM-0151,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1063,ITM-0152,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1064,ITM-0153,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1064,ITM-0154,Skincare Serum Set,15,11,6,0.35,True
+ORD-1064,ITM-0155,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1064,ITM-0156,Cotton Hoodie,28,22,6,0.65,False
+ORD-1064,ITM-0157,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1065,ITM-0158,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1065,ITM-0159,Skincare Serum Set,15,11,6,0.35,True
+ORD-1066,ITM-0160,Board Game Box,30,30,7,1.35,False
+ORD-1067,ITM-0161,Desk LED Lamp,26,15,14,0.9,True
+ORD-1067,ITM-0162,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1068,ITM-0163,Wireless Headphones,19,16,8,0.45,True
+ORD-1068,ITM-0164,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1068,ITM-0165,Board Game Box,30,30,7,1.35,False
+ORD-1068,ITM-0166,Skincare Serum Set,15,11,6,0.35,True
+ORD-1068,ITM-0167,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1069,ITM-0168,Desk LED Lamp,26,15,14,0.9,True
+ORD-1070,ITM-0169,Board Game Box,30,30,7,1.35,False
+ORD-1071,ITM-0170,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1071,ITM-0171,Board Game Box,30,30,7,1.35,False
+ORD-1071,ITM-0172,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1072,ITM-0173,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1072,ITM-0174,Skincare Serum Set,15,11,6,0.35,True
+ORD-1072,ITM-0175,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1072,ITM-0176,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1073,ITM-0177,Cotton Hoodie,28,22,6,0.65,False
+ORD-1073,ITM-0178,Cotton Hoodie,28,22,6,0.65,False
+ORD-1073,ITM-0179,Running Shoes Box,33,21,13,1.2,False
+ORD-1074,ITM-0180,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1075,ITM-0181,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1075,ITM-0182,Wireless Headphones,19,16,8,0.45,True
+ORD-1075,ITM-0183,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1075,ITM-0184,Cotton Hoodie,28,22,6,0.65,False
+ORD-1075,ITM-0185,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1076,ITM-0186,Desk LED Lamp,26,15,14,0.9,True
+ORD-1076,ITM-0187,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1076,ITM-0188,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1076,ITM-0189,Desk LED Lamp,26,15,14,0.9,True
+ORD-1077,ITM-0190,Board Game Box,30,30,7,1.35,False
+ORD-1077,ITM-0191,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1077,ITM-0192,Board Game Box,30,30,7,1.35,False
+ORD-1078,ITM-0193,Running Shoes Box,33,21,13,1.2,False
+ORD-1079,ITM-0194,Board Game Box,30,30,7,1.35,False
+ORD-1079,ITM-0195,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1080,ITM-0196,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1081,ITM-0197,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1082,ITM-0198,Board Game Box,30,30,7,1.35,False
+ORD-1082,ITM-0199,Skincare Serum Set,15,11,6,0.35,True
+ORD-1083,ITM-0200,Board Game Box,30,30,7,1.35,False
+ORD-1084,ITM-0201,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1084,ITM-0202,Desk LED Lamp,26,15,14,0.9,True
+ORD-1085,ITM-0203,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1085,ITM-0204,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1085,ITM-0205,Cotton Hoodie,28,22,6,0.65,False
+ORD-1085,ITM-0206,Wireless Headphones,19,16,8,0.45,True
+ORD-1086,ITM-0207,Board Game Box,30,30,7,1.35,False
+ORD-1086,ITM-0208,Cotton Hoodie,28,22,6,0.65,False
+ORD-1086,ITM-0209,Skincare Serum Set,15,11,6,0.35,True
+ORD-1087,ITM-0210,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1087,ITM-0211,Wireless Headphones,19,16,8,0.45,True
+ORD-1088,ITM-0212,Desk LED Lamp,26,15,14,0.9,True
+ORD-1089,ITM-0213,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1089,ITM-0214,Desk LED Lamp,26,15,14,0.9,True
+ORD-1089,ITM-0215,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1089,ITM-0216,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1090,ITM-0217,Cotton Hoodie,28,22,6,0.65,False
+ORD-1091,ITM-0218,Running Shoes Box,33,21,13,1.2,False
+ORD-1091,ITM-0219,Desk LED Lamp,26,15,14,0.9,True
+ORD-1091,ITM-0220,Desk LED Lamp,26,15,14,0.9,True
+ORD-1091,ITM-0221,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1092,ITM-0222,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1093,ITM-0223,Desk LED Lamp,26,15,14,0.9,True
+ORD-1093,ITM-0224,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1093,ITM-0225,Board Game Box,30,30,7,1.35,False
+ORD-1094,ITM-0226,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1095,ITM-0227,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1095,ITM-0228,Running Shoes Box,33,21,13,1.2,False
+ORD-1095,ITM-0229,Desk LED Lamp,26,15,14,0.9,True
+ORD-1095,ITM-0230,Wireless Headphones,19,16,8,0.45,True
+ORD-1096,ITM-0231,Cotton Hoodie,28,22,6,0.65,False
+ORD-1096,ITM-0232,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1096,ITM-0233,Running Shoes Box,33,21,13,1.2,False
+ORD-1097,ITM-0234,Running Shoes Box,33,21,13,1.2,False
+ORD-1097,ITM-0235,Cotton Hoodie,28,22,6,0.65,False
+ORD-1097,ITM-0236,Running Shoes Box,33,21,13,1.2,False
+ORD-1097,ITM-0237,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1098,ITM-0238,Desk LED Lamp,26,15,14,0.9,True
+ORD-1098,ITM-0239,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1098,ITM-0240,Running Shoes Box,33,21,13,1.2,False
+ORD-1098,ITM-0241,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1099,ITM-0242,Running Shoes Box,33,21,13,1.2,False
+ORD-1099,ITM-0243,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1100,ITM-0244,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1101,ITM-0245,Desk LED Lamp,26,15,14,0.9,True
+ORD-1101,ITM-0246,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1102,ITM-0247,Board Game Box,30,30,7,1.35,False
+ORD-1102,ITM-0248,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1103,ITM-0249,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1103,ITM-0250,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1103,ITM-0251,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1103,ITM-0252,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1103,ITM-0253,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1104,ITM-0254,Cotton Hoodie,28,22,6,0.65,False
+ORD-1104,ITM-0255,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1104,ITM-0256,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1104,ITM-0257,Skincare Serum Set,15,11,6,0.35,True
+ORD-1104,ITM-0258,Cotton Hoodie,28,22,6,0.65,False
+ORD-1105,ITM-0259,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1105,ITM-0260,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1105,ITM-0261,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1106,ITM-0262,Skincare Serum Set,15,11,6,0.35,True
+ORD-1106,ITM-0263,Wireless Headphones,19,16,8,0.45,True
+ORD-1107,ITM-0264,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1107,ITM-0265,Skincare Serum Set,15,11,6,0.35,True
+ORD-1107,ITM-0266,Skincare Serum Set,15,11,6,0.35,True
+ORD-1107,ITM-0267,Skincare Serum Set,15,11,6,0.35,True
+ORD-1108,ITM-0268,Wireless Headphones,19,16,8,0.45,True
+ORD-1108,ITM-0269,Board Game Box,30,30,7,1.35,False
+ORD-1109,ITM-0270,Cotton Hoodie,28,22,6,0.65,False
+ORD-1109,ITM-0271,Desk LED Lamp,26,15,14,0.9,True
+ORD-1110,ITM-0272,Cotton Hoodie,28,22,6,0.65,False
+ORD-1110,ITM-0273,Cotton Hoodie,28,22,6,0.65,False
+ORD-1110,ITM-0274,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1111,ITM-0275,Cotton Hoodie,28,22,6,0.65,False
+ORD-1111,ITM-0276,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1112,ITM-0277,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1112,ITM-0278,Skincare Serum Set,15,11,6,0.35,True
+ORD-1113,ITM-0279,Board Game Box,30,30,7,1.35,False
+ORD-1113,ITM-0280,Cotton Hoodie,28,22,6,0.65,False
+ORD-1113,ITM-0281,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1113,ITM-0282,Wireless Headphones,19,16,8,0.45,True
+ORD-1114,ITM-0283,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1114,ITM-0284,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1115,ITM-0285,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1115,ITM-0286,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1115,ITM-0287,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1116,ITM-0288,Desk LED Lamp,26,15,14,0.9,True
+ORD-1116,ITM-0289,Running Shoes Box,33,21,13,1.2,False
+ORD-1117,ITM-0290,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1118,ITM-0291,Board Game Box,30,30,7,1.35,False
+ORD-1118,ITM-0292,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1119,ITM-0293,Running Shoes Box,33,21,13,1.2,False
+ORD-1119,ITM-0294,Skincare Serum Set,15,11,6,0.35,True
+ORD-1119,ITM-0295,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1120,ITM-0296,Wireless Headphones,19,16,8,0.45,True
+ORD-1121,ITM-0297,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1122,ITM-0298,Wireless Headphones,19,16,8,0.45,True
+ORD-1122,ITM-0299,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1122,ITM-0300,Board Game Box,30,30,7,1.35,False
+ORD-1122,ITM-0301,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1123,ITM-0302,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1123,ITM-0303,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1123,ITM-0304,Board Game Box,30,30,7,1.35,False
+ORD-1124,ITM-0305,Running Shoes Box,33,21,13,1.2,False
+ORD-1125,ITM-0306,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1125,ITM-0307,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1125,ITM-0308,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1126,ITM-0309,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1126,ITM-0310,Wireless Headphones,19,16,8,0.45,True
+ORD-1126,ITM-0311,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1126,ITM-0312,Desk LED Lamp,26,15,14,0.9,True
+ORD-1126,ITM-0313,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1127,ITM-0314,Skincare Serum Set,15,11,6,0.35,True
+ORD-1127,ITM-0315,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1127,ITM-0316,Board Game Box,30,30,7,1.35,False
+ORD-1128,ITM-0317,Desk LED Lamp,26,15,14,0.9,True
+ORD-1128,ITM-0318,Board Game Box,30,30,7,1.35,False
+ORD-1128,ITM-0319,Skincare Serum Set,15,11,6,0.35,True
+ORD-1128,ITM-0320,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1128,ITM-0321,Running Shoes Box,33,21,13,1.2,False
+ORD-1129,ITM-0322,Desk LED Lamp,26,15,14,0.9,True
+ORD-1129,ITM-0323,Skincare Serum Set,15,11,6,0.35,True
+ORD-1130,ITM-0324,Cotton Hoodie,28,22,6,0.65,False
+ORD-1130,ITM-0325,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1131,ITM-0326,Running Shoes Box,33,21,13,1.2,False
+ORD-1131,ITM-0327,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1131,ITM-0328,Board Game Box,30,30,7,1.35,False
+ORD-1132,ITM-0329,Wireless Headphones,19,16,8,0.45,True
+ORD-1132,ITM-0330,Cotton Hoodie,28,22,6,0.65,False
+ORD-1133,ITM-0331,Cotton Hoodie,28,22,6,0.65,False
+ORD-1133,ITM-0332,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1134,ITM-0333,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1135,ITM-0334,Skincare Serum Set,15,11,6,0.35,True
+ORD-1135,ITM-0335,Wireless Headphones,19,16,8,0.45,True
+ORD-1135,ITM-0336,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1136,ITM-0337,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1136,ITM-0338,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1137,ITM-0339,Desk LED Lamp,26,15,14,0.9,True
+ORD-1137,ITM-0340,Board Game Box,30,30,7,1.35,False
+ORD-1138,ITM-0341,Desk LED Lamp,26,15,14,0.9,True
+ORD-1138,ITM-0342,Running Shoes Box,33,21,13,1.2,False
+ORD-1138,ITM-0343,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1139,ITM-0344,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1140,ITM-0345,Desk LED Lamp,26,15,14,0.9,True
+ORD-1140,ITM-0346,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1140,ITM-0347,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1141,ITM-0348,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1141,ITM-0349,Board Game Box,30,30,7,1.35,False
+ORD-1141,ITM-0350,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1142,ITM-0351,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1143,ITM-0352,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1144,ITM-0353,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1144,ITM-0354,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1144,ITM-0355,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1145,ITM-0356,Board Game Box,30,30,7,1.35,False
+ORD-1146,ITM-0357,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1147,ITM-0358,Wireless Headphones,19,16,8,0.45,True
+ORD-1147,ITM-0359,Board Game Box,30,30,7,1.35,False
+ORD-1148,ITM-0360,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1149,ITM-0361,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1150,ITM-0362,Cotton Hoodie,28,22,6,0.65,False
+ORD-1151,ITM-0363,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1151,ITM-0364,Running Shoes Box,33,21,13,1.2,False
+ORD-1151,ITM-0365,Running Shoes Box,33,21,13,1.2,False
+ORD-1152,ITM-0366,Wireless Headphones,19,16,8,0.45,True
+ORD-1152,ITM-0367,Wireless Headphones,19,16,8,0.45,True
+ORD-1153,ITM-0368,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1153,ITM-0369,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1154,ITM-0370,Running Shoes Box,33,21,13,1.2,False
+ORD-1154,ITM-0371,Board Game Box,30,30,7,1.35,False
+ORD-1154,ITM-0372,Running Shoes Box,33,21,13,1.2,False
+ORD-1155,ITM-0373,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1155,ITM-0374,Wireless Headphones,19,16,8,0.45,True
+ORD-1155,ITM-0375,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1155,ITM-0376,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1155,ITM-0377,Skincare Serum Set,15,11,6,0.35,True
+ORD-1156,ITM-0378,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1156,ITM-0379,Skincare Serum Set,15,11,6,0.35,True
+ORD-1157,ITM-0380,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1157,ITM-0381,Board Game Box,30,30,7,1.35,False
+ORD-1157,ITM-0382,Skincare Serum Set,15,11,6,0.35,True
+ORD-1158,ITM-0383,Running Shoes Box,33,21,13,1.2,False
+ORD-1159,ITM-0384,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1159,ITM-0385,Wireless Headphones,19,16,8,0.45,True
+ORD-1159,ITM-0386,Cotton Hoodie,28,22,6,0.65,False
+ORD-1159,ITM-0387,Skincare Serum Set,15,11,6,0.35,True
+ORD-1159,ITM-0388,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1160,ITM-0389,Skincare Serum Set,15,11,6,0.35,True
+ORD-1160,ITM-0390,Wireless Headphones,19,16,8,0.45,True
+ORD-1161,ITM-0391,Board Game Box,30,30,7,1.35,False
+ORD-1161,ITM-0392,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1161,ITM-0393,Running Shoes Box,33,21,13,1.2,False
+ORD-1162,ITM-0394,Board Game Box,30,30,7,1.35,False
+ORD-1162,ITM-0395,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1162,ITM-0396,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1162,ITM-0397,Running Shoes Box,33,21,13,1.2,False
+ORD-1163,ITM-0398,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1163,ITM-0399,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1164,ITM-0400,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1164,ITM-0401,Desk LED Lamp,26,15,14,0.9,True
+ORD-1165,ITM-0402,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1165,ITM-0403,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1165,ITM-0404,Board Game Box,30,30,7,1.35,False
+ORD-1165,ITM-0405,Running Shoes Box,33,21,13,1.2,False
+ORD-1166,ITM-0406,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1166,ITM-0407,Skincare Serum Set,15,11,6,0.35,True
+ORD-1166,ITM-0408,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1167,ITM-0409,Running Shoes Box,33,21,13,1.2,False
+ORD-1167,ITM-0410,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1168,ITM-0411,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1168,ITM-0412,Skincare Serum Set,15,11,6,0.35,True
+ORD-1169,ITM-0413,Desk LED Lamp,26,15,14,0.9,True
+ORD-1169,ITM-0414,Running Shoes Box,33,21,13,1.2,False
+ORD-1170,ITM-0415,Desk LED Lamp,26,15,14,0.9,True
+ORD-1171,ITM-0416,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1172,ITM-0417,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1172,ITM-0418,Wireless Headphones,19,16,8,0.45,True
+ORD-1172,ITM-0419,Desk LED Lamp,26,15,14,0.9,True
+ORD-1173,ITM-0420,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1174,ITM-0421,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1174,ITM-0422,Desk LED Lamp,26,15,14,0.9,True
+ORD-1174,ITM-0423,Skincare Serum Set,15,11,6,0.35,True
+ORD-1175,ITM-0424,Wireless Headphones,19,16,8,0.45,True
+ORD-1175,ITM-0425,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1176,ITM-0426,Skincare Serum Set,15,11,6,0.35,True
+ORD-1177,ITM-0427,Running Shoes Box,33,21,13,1.2,False
+ORD-1177,ITM-0428,Skincare Serum Set,15,11,6,0.35,True
+ORD-1178,ITM-0429,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1178,ITM-0430,Running Shoes Box,33,21,13,1.2,False
+ORD-1178,ITM-0431,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1179,ITM-0432,Skincare Serum Set,15,11,6,0.35,True
+ORD-1180,ITM-0433,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1180,ITM-0434,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1181,ITM-0435,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1181,ITM-0436,Skincare Serum Set,15,11,6,0.35,True
+ORD-1182,ITM-0437,Skincare Serum Set,15,11,6,0.35,True
+ORD-1182,ITM-0438,Cotton Hoodie,28,22,6,0.65,False
+ORD-1183,ITM-0439,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1183,ITM-0440,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1184,ITM-0441,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1185,ITM-0442,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1185,ITM-0443,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1185,ITM-0444,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1186,ITM-0445,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1186,ITM-0446,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1186,ITM-0447,Cotton Hoodie,28,22,6,0.65,False
+ORD-1187,ITM-0448,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1188,ITM-0449,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1189,ITM-0450,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1190,ITM-0451,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1190,ITM-0452,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1191,ITM-0453,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1191,ITM-0454,Desk LED Lamp,26,15,14,0.9,True
+ORD-1191,ITM-0455,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1192,ITM-0456,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1192,ITM-0457,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1192,ITM-0458,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1192,ITM-0459,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1193,ITM-0460,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1194,ITM-0461,Running Shoes Box,33,21,13,1.2,False
+ORD-1194,ITM-0462,Glass Olive Oil Bottle,8,8,26,0.95,True
+ORD-1195,ITM-0463,Board Game Box,30,30,7,1.35,False
+ORD-1196,ITM-0464,Hardcover Tech Book,23,16,3,0.85,False
+ORD-1197,ITM-0465,Cotton Hoodie,28,22,6,0.65,False
+ORD-1197,ITM-0466,USB-C Hub & Cables,14,9,4,0.25,False
+ORD-1198,ITM-0467,Running Shoes Box,33,21,13,1.2,False
+ORD-1199,ITM-0468,Running Shoes Box,33,21,13,1.2,False
+ORD-1199,ITM-0469,Ceramic Coffee Mug,12,10,11,0.4,True
+ORD-1199,ITM-0470,Stainless Water Bottle,9,9,25,0.5,False
+ORD-1200,ITM-0471,Mechanical Keyboard,34,14,4,1.1,True
+ORD-1200,ITM-0472,Desk LED Lamp,26,15,14,0.9,True

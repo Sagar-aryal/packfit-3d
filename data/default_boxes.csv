@@ -1,0 +1,9 @@
+box_id,name,length,width,height,max_weight
+BOX-XS,XS Mailer,18,12,8,2.0
+BOX-S,Small Carton,24,16,12,4.0
+BOX-SM,Small-Medium,30,22,16,7.0
+BOX-M,Medium Standard,36,26,20,10.0
+BOX-ML,Medium-Large,42,32,24,14.0
+BOX-L,Large Carton,50,38,30,18.0
+BOX-XL,XL Shipping Box,58,44,36,24.0
+BOX-XXL,XXL Freight Box,66,52,44,30.0
