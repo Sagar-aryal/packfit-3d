@@ -235,6 +235,10 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-2">
+        <button id="btn-open-guide-modal" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-zinc-800 text-xs font-medium text-zinc-200 transition">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span class="hidden sm:inline">How It Works</span>
+        </button>
         <button id="btn-open-math-modal" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-zinc-800 text-xs font-medium text-zinc-200 transition">
           <i data-lucide="calculator" class="w-3.5 h-3.5 text-sky-400"></i>
           <span class="hidden sm:inline">Math &amp; Sources</span>
@@ -939,6 +943,70 @@
   </div>
 
   <!-- ====================================================================== -->
+  <!-- MODAL 1B: HOW TO USE PACKFIT 3D (STEP-BY-STEP WALKTHROUGH)             -->
+  <!-- ====================================================================== -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="studio-card rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border-zinc-700">
+      <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+          <h2 class="text-sm font-bold text-white">How to Use PackFit 3D — Step-by-Step Guide</h2>
+        </div>
+        <button id="close-guide-modal" class="p-1.5 rounded-lg hover:bg-white/[0.08] text-zinc-400 hover:text-white transition" aria-label="Close guide modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5 text-xs text-zinc-300 leading-relaxed">
+        <div class="rounded-xl bg-amber-500/[0.06] border border-amber-500/25 p-3.5">
+          <div class="font-semibold text-amber-300 mb-1">What PackFit 3D Solves in 10 Seconds</div>
+          <p class="text-zinc-300">E-commerce warehouses lose margin to oversized boxes: carriers bill by <strong>DIM weight</strong> <code class="text-amber-200">(L×W×H)/5000</code>, void fill wastes plastic/corrugated board, and <strong>EU PPWR Art. 24</strong> caps empty space at <strong>50%</strong>. PackFit 3D calculates the smallest collision-safe carton in real time and shows packers how to load it.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-white/[0.03] border border-zinc-800 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white">Step 1 · Build or Pick an Order</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Tab 1</span>
+            </div>
+            <p class="text-zinc-400">Click a <strong>Demo Preset</strong> (e.g., <em>Fragile Glass + Books</em>) or add items from the 14-SKU catalog and custom dimension inputs. Adjust the <strong>Fragile Buffer</strong> slider (<code class="text-zinc-200">0–4 cm</code>) to enforce protective wrap around breakables.</p>
+          </div>
+
+          <div class="rounded-xl bg-white/[0.03] border border-zinc-800 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white">Step 2 · Inspect 3D &amp; Packer Mode</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Tab 1</span>
+            </div>
+            <p class="text-zinc-400">Drag to orbit and scroll to zoom both 1:1 scale boxes (<strong>Before</strong> vs. <strong>After</strong>). Toggle <strong>Exploded View</strong> to inspect inner clearance, or use the <strong>Packer Mode</strong> step slider to load items bottom-up in exact warehouse order.</p>
+          </div>
+
+          <div class="rounded-xl bg-white/[0.03] border border-zinc-800 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white">Step 3 · Scale ROI &amp; Tune Box Sizes</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">Tabs 2 &amp; 3</span>
+            </div>
+            <p class="text-zinc-400">Open <strong>Waste &amp; $ Impact</strong> and drag the <strong>Annual Orders</strong> slider (<code class="text-zinc-200">5k–500k/yr</code>) to see yearly freight, cardboard, plastic, and CO₂e savings. Use <strong>Smart Box Finder</strong> to cluster order history into a custom 3–8 box lineup.</p>
+          </div>
+
+          <div class="rounded-xl bg-white/[0.03] border border-zinc-800 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white">Step 4 · Audit CSVs &amp; Print Slips</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px] font-semibold">Tab 4 &amp; API</span>
+            </div>
+            <p class="text-zinc-400">Drop a real order spreadsheet into <strong>CSV Batch Tool</strong> to audit every shipment and export an optimized manifest, or click <strong>Packing Slip &amp; API</strong> for a printable Code 128B pick-ticket and REST JSON payload.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white/[0.02] border border-zinc-800/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+          <span><strong class="text-zinc-200">3D Viewport Controls:</strong> Left-drag = Orbit · Scroll = Zoom · Right-drag = Pan</span>
+          <button id="guide-start-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold transition">
+            Got It — Start Packing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
   <!-- MODAL 2: MATH, ECONOMICS & EU REGULATION SOURCES                       -->
   <!-- ====================================================================== -->
   <div id="modal-math" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
@@ -1146,6 +1214,21 @@
      * Heavy / non-fragile items are prioritized first (bottom Z=0) so fragile items
      * are never crushed underneath heavy goods.
      */
+    function calcBaseSupportRatio(ax, ay, az, adx, ady, placed) {
+      if (az <= EPS) return 1.0;
+      const baseArea = adx * ady;
+      if (baseArea <= EPS) return 0.0;
+      let supportedArea = 0.0;
+      for (const p of placed) {
+        if (Math.abs((p.z + p.dz) - az) <= 0.05) {
+          const ox = Math.max(0.0, Math.min(ax + adx, p.x + p.dx) - Math.max(ax, p.x));
+          const oy = Math.max(0.0, Math.min(ay + ady, p.y + p.dy) - Math.max(ay, p.y));
+          supportedArea += ox * oy;
+        }
+      }
+      return supportedArea / baseArea;
+    }
+
     function packIntoSingleBox(items, box, fragilePadCm, allowAllRotations = true) {
       const sorted = [...items].sort((a, b) => {
         // Non-fragile heavy items first so they anchor the floor (Z=0)
@@ -1161,7 +1244,6 @@
       const placed = [];
       const unplaced = [];
       let currentWeight = 0;
-      let extremePoints = [{ x: 0, y: 0, z: 0 }];
 
       for (const item of sorted) {
         if (currentWeight + item.weight > box.maxWeight + EPS) {
@@ -1177,6 +1259,48 @@
         const rotations = allowAllRotations
           ? getSixRotations(pL, pW, pH)
           : [[pL, pW, pH], [pW, pL, pH]];
+
+        // Generate orthogonal corner candidates across all placed item faces
+        const xs = new Set([0]);
+        const ys = new Set([0]);
+        const zs = new Set([0]);
+        for (const p of placed) {
+          xs.add(Number(p.x.toFixed(3)));
+          xs.add(Number((p.x + p.dx).toFixed(3)));
+          ys.add(Number(p.y.toFixed(3)));
+          ys.add(Number((p.y + p.dy).toFixed(3)));
+          zs.add(Number(p.z.toFixed(3)));
+          zs.add(Number((p.z + p.dz).toFixed(3)));
+        }
+
+        const sortedXs = Array.from(xs).sort((a, b) => a - b);
+        const sortedYs = Array.from(ys).sort((a, b) => a - b);
+        const sortedZs = Array.from(zs).sort((a, b) => a - b);
+
+        const extremePoints = [];
+        for (const z of sortedZs) {
+          if (z >= box.H - EPS) continue;
+          for (const y of sortedYs) {
+            if (y >= box.W - EPS) continue;
+            for (const x of sortedXs) {
+              if (x >= box.L - EPS) continue;
+              let inside = false;
+              for (const p of placed) {
+                if (
+                  x >= p.x - EPS && x < p.x + p.dx - EPS &&
+                  y >= p.y - EPS && y < p.y + p.dy - EPS &&
+                  z >= p.z - EPS && z < p.z + p.dz - EPS
+                ) {
+                  inside = true;
+                  break;
+                }
+              }
+              if (!inside) {
+                extremePoints.push({ x, y, z });
+              }
+            }
+          }
+        }
 
         let best = null;
 
@@ -1194,10 +1318,25 @@
             }
             if (collides) continue;
 
+            // Enforce >=55% physical support beneath elevated items so nothing floats
+            if (ep.z > EPS && calcBaseSupportRatio(ep.x, ep.y, ep.z, dx, dy, placed) < 0.55) {
+              continue;
+            }
+
             const maxX = Math.max(ep.x + dx, ...placed.map(p => p.x + p.dx));
             const maxY = Math.max(ep.y + dy, ...placed.map(p => p.y + p.dy));
             const maxZ = Math.max(ep.z + dz, ...placed.map(p => p.z + p.dz));
-            const score = ep.z * 100000 + (maxZ * maxX * maxY) * 0.25 + (ep.y + ep.x) * 120 + dz * 12;
+            const topZ = ep.z + dz;
+            const minSide = Math.min(dx, dy);
+            const tipPenalty = Math.max(0, dz - minSide * 1.6) * 1400;
+
+            const score =
+              (maxX * maxY * maxZ) * 2.2 +
+              topZ * 1800 +
+              ep.z * 450 +
+              tipPenalty +
+              (ep.y + ep.x) * 85 +
+              dz * 35;
 
             if (!best || score < best.score) {
               best = { x: ep.x, y: ep.y, z: ep.z, dx, dy, dz, pad, score };
@@ -1208,30 +1347,6 @@
         if (best) {
           placed.push({ item, ...best });
           currentWeight += item.weight;
-
-          const nx = best.x + best.dx;
-          const ny = best.y + best.dy;
-          const nz = best.z + best.dz;
-          const candidates = [
-            { x: nx, y: best.y, z: best.z },
-            { x: best.x, y: ny, z: best.z },
-            { x: best.x, y: best.y, z: nz },
-            { x: nx, y: best.y, z: 0 },
-            { x: best.x, y: ny, z: 0 },
-          ];
-          for (const pt of candidates) {
-            if (pt.x < box.L - EPS && pt.y < box.W - EPS && pt.z < box.H - EPS) {
-              extremePoints.push(pt);
-            }
-          }
-
-          const dedup = new Map();
-          for (const pt of extremePoints) {
-            const k = `${pt.x.toFixed(2)}|${pt.y.toFixed(2)}|${pt.z.toFixed(2)}`;
-            if (!dedup.has(k)) dedup.set(k, pt);
-          }
-          // Strictly bottom-up: lowest Z first, then Y, then X
-          extremePoints = Array.from(dedup.values()).sort((a, b) => (a.z - b.z) || (a.y - b.y) || (a.x - b.x));
         } else {
           unplaced.push(item);
         }
@@ -3153,6 +3268,14 @@
       document.getElementById('btn-copy-json').addEventListener('click', () => {
         copyTextToClipboard(document.getElementById('api-json-output').textContent);
       });
+
+      const guideModal = document.getElementById('modal-guide');
+      const openGuide = () => guideModal.classList.remove('hidden');
+      const closeGuide = () => guideModal.classList.add('hidden');
+      document.getElementById('btn-open-guide-modal').addEventListener('click', openGuide);
+      document.getElementById('close-guide-modal').addEventListener('click', closeGuide);
+      document.getElementById('guide-start-btn').addEventListener('click', closeGuide);
+      guideModal.addEventListener('click', (e) => { if (e.target === guideModal) closeGuide(); });
 
       const openMath = () => mathModal.classList.remove('hidden');
       document.getElementById('btn-open-math-modal').addEventListener('click', openMath);
