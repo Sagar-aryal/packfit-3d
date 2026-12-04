@@ -1,0 +1,3197 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackFit 3D — E-Commerce Cartonization & Packaging Waste Optimizer</title>
+
+  <!-- Google Fonts: Inter for UI + JetBrains Mono for metrics & coordinates -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121216',
+            elevated: '#18181F',
+            emeraldBrand: '#10B981',
+            roseBrand: '#F43F5E',
+            amberBrand: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Three.js Import Map (Modern ES Modules + OrbitControls) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* Industrial Dark Studio SaaS Design Tokens & Polish */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle studio radial ambient lighting */
+    .studio-backdrop {
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(16, 185, 129, 0.10), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 88% 8%, rgba(59, 130, 246, 0.06), transparent 60%);
+    }
+
+    .studio-card {
+      background-color: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .studio-card-hover {
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+    .studio-card-hover:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background-color: #16161C;
+    }
+
+    /* Crisp dark range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.10);
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #10B981;
+      border: 2px solid #09090B;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #10B981;
+      border: 2px solid #09090B;
+      cursor: pointer;
+    }
+
+    /* Subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Viewport canvas wrapper */
+    .viewport-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      background: radial-gradient(circle at 50% 45%, #161822 0%, #0C0C10 100%);
+      overflow: hidden;
+    }
+    @media (min-width: 1280px) {
+      .viewport-canvas-wrap {
+        height: 430px;
+      }
+    }
+
+    /* Smooth tab panel fade-in */
+    .tab-panel {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating 3D hover tooltip */
+    #three-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      background: rgba(12, 12, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="studio-backdrop min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notification Container (No browser alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Floating 3D Item Hover Tooltip -->
+  <div id="three-tooltip" class="rounded-xl px-3.5 py-2.5 text-xs text-zinc-200 max-w-xs"></div>
+
+  <!-- ====================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                     -->
+  <!-- ====================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090B]/85 backdrop-blur-xl">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo + Status Pill -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Custom Geometric Isometric Cube SVG Logo -->
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center shadow-inner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" stroke="#10B981" stroke-width="1.75" stroke-linejoin="round" fill="rgba(16,185,129,0.10)"/>
+              <path d="M12 12L20.5 7.25M12 12L3.5 7.25M12 12V21.5" stroke="#10B981" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 6.2L16.2 8.6L12 11L7.8 8.6L12 6.2Z" fill="#34D399"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-white text-base sm:text-lg leading-none">PackFit <span class="text-emerald-400">3D</span></span>
+            </div>
+            <p class="text-[11px] text-zinc-400 hidden sm:block leading-tight mt-0.5">3D Cartonization &amp; Waste Optimizer</p>
+          </div>
+        </div>
+
+        <!-- EU 40% Void Cap Ready Pill -->
+        <div class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          EU 40% Void Cap Ready
+        </div>
+
+        <!-- Custom Catalog Active Pill (shown dynamically when applied) -->
+        <div id="custom-catalog-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="custom-catalog-badge-text">Custom Catalog Active</span>
+        </div>
+      </div>
+
+      <!-- Desktop 4 Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]" aria-label="Main Tabs">
+        <button data-tab="lab" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-white/[0.10] text-white shadow-sm">
+          <i data-lucide="box" class="w-4 h-4 text-emerald-400"></i>
+          3D Box Lab
+        </button>
+        <button data-tab="impact" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]">
+          <i data-lucide="leaf" class="w-4 h-4"></i>
+          Waste Impact
+        </button>
+        <button data-tab="finder" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]">
+          <i data-lucide="ruler" class="w-4 h-4"></i>
+          Smart Box Finder
+        </button>
+        <button data-tab="csv" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          CSV Batch Tool
+        </button>
+      </nav>
+
+      <!-- Active Dataset Counter -->
+      <div class="hidden xl:flex items-center gap-2 text-xs text-zinc-400 font-mono bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-1.5">
+        <i data-lucide="database" class="w-3.5 h-3.5 text-zinc-500"></i>
+        <span id="header-dataset-stat">200 Orders · 8 Boxes</span>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Bar -->
+    <div class="md:hidden border-t border-white/[0.06] px-2 py-1.5 grid grid-cols-4 gap-1 bg-[#0C0C0F]">
+      <button data-tab="lab" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.10] text-white">
+        <i data-lucide="box" class="w-4 h-4 mb-0.5 text-emerald-400"></i>
+        3D Lab
+      </button>
+      <button data-tab="impact" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium text-zinc-400">
+        <i data-lucide="leaf" class="w-4 h-4 mb-0.5"></i>
+        Impact
+      </button>
+      <button data-tab="finder" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium text-zinc-400">
+        <i data-lucide="ruler" class="w-4 h-4 mb-0.5"></i>
+        Box Finder
+      </button>
+      <button data-tab="csv" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium text-zinc-400">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 mb-0.5"></i>
+        CSV Tool
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN APPLICATION CONTAINER                                             -->
+  <!-- ====================================================================== -->
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- ==================================================================== -->
+    <!-- TAB 1: 3D BOX LAB (DEFAULT HERO EXPERIENCE)                          -->
+    <!-- ==================================================================== -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT CONTROL SIDEBAR (4 cols on lg, 3 on 2xl-like) -->
+        <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+
+          <!-- Mode Switcher Card -->
+          <div class="studio-card rounded-2xl p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2.5 flex items-center justify-between">
+              <span>Simulation Mode</span>
+              <span class="font-mono text-[10px] text-emerald-400">6-Axis 3D Solver</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/40 border border-white/[0.06]">
+              <button id="mode-build-btn" class="px-2.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                Build Your Own Order
+              </button>
+              <button id="mode-sample-btn" class="px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200 border border-transparent">
+                Inspect 200 Orders
+              </button>
+            </div>
+          </div>
+
+          <!-- BUILD YOUR OWN ORDER PANEL -->
+          <div id="panel-build-order" class="studio-card rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-white">Order Cart Items</h2>
+                <p class="text-xs text-zinc-400">Adjust items to watch the 3D carton shrink live</p>
+              </div>
+              <button id="btn-reset-cart" class="text-[11px] font-medium text-zinc-400 hover:text-white px-2 py-1 rounded-md hover:bg-white/[0.06] transition" title="Reset default items">
+                Reset
+              </button>
+            </div>
+
+            <!-- Scrollable SKU Product List -->
+            <div id="sku-picker-list" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+
+            <!-- Collapsible + Add Custom Item Form -->
+            <div class="pt-2 border-t border-white/[0.07]">
+              <button id="toggle-custom-item-btn" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-xs font-medium text-zinc-200 transition">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
+                  Add Custom Item
+                </span>
+                <i id="custom-item-chevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform"></i>
+              </button>
+
+              <form id="custom-item-form" class="hidden mt-3 space-y-2.5 p-3 rounded-xl bg-black/40 border border-white/[0.07]">
+                <div>
+                  <label class="block text-[11px] text-zinc-400 mb-1">Item Name</label>
+                  <input id="ci-name" type="text" required placeholder="e.g., Espresso Tamper" class="w-full rounded-lg bg-[#121216] border border-white/[0.12] px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" />
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">L (cm)</label>
+                    <input id="ci-l" type="number" min="2" max="58" step="0.5" value="18" required class="w-full rounded-lg bg-[#121216] border border-white/[0.12] px-2 py-1.5 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">W (cm)</label>
+                    <input id="ci-w" type="number" min="2" max="43" step="0.5" value="14" required class="w-full rounded-lg bg-[#121216] border border-white/[0.12] px-2 py-1.5 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">H (cm)</label>
+                    <input id="ci-h" type="number" min="2" max="38" step="0.5" value="10" required class="w-full rounded-lg bg-[#121216] border border-white/[0.12] px-2 py-1.5 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none" />
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-1/2">
+                    <label class="block text-[11px] text-zinc-400 mb-1">Weight (kg)</label>
+                    <input id="ci-weight" type="number" min="0.05" max="20" step="0.05" value="0.60" required class="w-full rounded-lg bg-[#121216] border border-white/[0.12] px-2 py-1.5 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none" />
+                  </div>
+                  <label class="flex items-center gap-2 pt-4 cursor-pointer select-none">
+                    <input id="ci-fragile" type="checkbox" class="rounded bg-[#121216] border-white/20 text-amber-500 focus:ring-amber-500" />
+                    <span class="text-xs text-amber-300 font-medium">Fragile</span>
+                  </label>
+                </div>
+                <button type="submit" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition">
+                  Add to Order &amp; Pack 3D
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- INSPECT 200 SAMPLE ORDERS PANEL -->
+          <div id="panel-sample-order" class="hidden studio-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-white">Sample Store Orders</h2>
+              <span id="sample-order-count-pill" class="text-[11px] font-mono text-zinc-400">200 loaded</span>
+            </div>
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="sample-order-search" type="text" placeholder="Filter by ORD-1003 or SKU..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/40 border border-white/[0.08] text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-prev-order" class="flex-1 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-zinc-300 font-medium transition">← Prev</button>
+              <button id="btn-best-savings-order" class="flex-1 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-xs text-emerald-300 font-medium transition">Top Saver</button>
+              <button id="btn-next-order" class="flex-1 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-zinc-300 font-medium transition">Next →</button>
+            </div>
+            <div id="sample-order-list" class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- FRAGILE CUSHIONING & 3D VIEW CONTROLS -->
+          <div class="studio-card rounded-2xl p-4 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="fragile-pad-slider" class="text-xs font-medium text-zinc-200 flex items-center gap-1.5">
+                  <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
+                  Fragile Cushioning Buffer
+                </label>
+                <span id="fragile-pad-value" class="font-mono text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-md">+2.0 cm</span>
+              </div>
+              <input id="fragile-pad-slider" type="range" min="0" max="4" step="0.5" value="2.0" class="w-full" />
+              <div class="flex justify-between text-[10px] font-mono text-zinc-500 mt-1">
+                <span>0.0 cm</span>
+                <span>2.0 cm (default)</span>
+                <span>4.0 cm</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.07] space-y-2">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">3D Studio Controls</div>
+              <button id="btn-replay-anim" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition shadow-lg shadow-emerald-500/10">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                Replay Drop Animation
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-toggle-exploded" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-zinc-300 transition">
+                  <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                  Exploded View
+                </button>
+                <button id="btn-toggle-rotate" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-emerald-300 transition">
+                  <i data-lucide="rotate-3d" class="w-3.5 h-3.5"></i>
+                  Auto-Rotate
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- RIGHT MAIN 3D WORKSPACE (8 cols on lg, 9 on xl) -->
+        <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+
+          <!-- TOP 4 HIGH-CONTRAST COMPARISON STAT CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <!-- Card 1: Empty Air Reduction -->
+            <div class="studio-card rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                <span>Empty Air Reduction</span>
+                <i data-lucide="wind" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2 font-mono">
+                <span id="stat-void-old" class="text-base font-medium text-rose-400 line-through opacity-85">68%</span>
+                <span class="text-zinc-500 text-xs">→</span>
+                <span id="stat-void-new" class="text-2xl font-bold text-white">29%</span>
+              </div>
+              <div id="stat-void-delta" class="mt-1.5 text-xs font-medium text-emerald-400 font-mono">-39 pts less wasted air</div>
+            </div>
+
+            <!-- Card 2: Cardboard Saved -->
+            <div class="studio-card rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                <span>Cardboard Saved</span>
+                <i data-lucide="package-check" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2 font-mono">
+                <span id="stat-cardboard-g" class="text-2xl font-bold text-white">182g</span>
+                <span id="stat-cardboard-pct" class="text-xs font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">-34%</span>
+              </div>
+              <div id="stat-cardboard-sub" class="mt-1.5 text-xs text-zinc-400">Single-wall corrugated board</div>
+            </div>
+
+            <!-- Card 3: Plastic Filler Avoided -->
+            <div class="studio-card rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                <span>Plastic Filler Avoided</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2 font-mono">
+                <span id="stat-plastic-l" class="text-2xl font-bold text-white">9.4 L</span>
+                <span id="stat-plastic-g" class="text-xs text-zinc-400">(113g LDPE)</span>
+              </div>
+              <div id="stat-co2-sub" class="mt-1.5 text-xs text-cyan-300 font-mono">-0.41 kg CO₂e avoided</div>
+            </div>
+
+            <!-- Card 4: EU <40% Rule Badge -->
+            <div class="studio-card rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                <span>EU PPWR &lt;40% Void Rule</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div id="stat-eu-transition" class="flex items-center gap-2 mt-1">
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">FAILS</span>
+                <span class="text-zinc-500 text-xs">→</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PASSES</span>
+              </div>
+              <div id="stat-eu-sub" class="mt-2 text-xs text-zinc-400">Compliant with EU max empty cap</div>
+            </div>
+          </div>
+
+          <!-- SIDE-BY-SIDE LOCKED-SCALE 3D WEBGL VIEWPORTS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- LEFT VIEWPORT: BEFORE (OVERSIZED BASELINE) -->
+            <div class="studio-card rounded-2xl overflow-hidden flex flex-col">
+              <div class="px-4 py-3 border-b border-white/[0.07] bg-rose-500/[0.04] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-rose-300 truncate">BEFORE · Oversized Warehouse Box</h3>
+                  </div>
+                  <p id="before-box-meta" class="text-xs text-zinc-300 font-mono mt-0.5 truncate">Large Standard · 45×35×25 cm</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <div id="before-box-tabs" class="flex items-center gap-1"></div>
+                  <span id="before-void-badge" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">72% Air</span>
+                </div>
+              </div>
+              <div id="viewport-before" class="viewport-canvas-wrap">
+                <div class="absolute bottom-2.5 left-3 z-10 pointer-events-none flex items-center gap-2 text-[10px] font-mono text-zinc-400 bg-black/50 backdrop-blur px-2 py-1 rounded-md border border-white/[0.06]">
+                  <span>Drag to orbit · Scroll to zoom</span>
+                </div>
+                <div id="before-scale-tag" class="absolute top-2.5 right-3 z-10 pointer-events-none text-[10px] font-mono text-zinc-400 bg-black/55 backdrop-blur px-2 py-0.5 rounded border border-white/[0.07]">
+                  1:1 Locked Scale
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT VIEWPORT: AFTER (PACKFIT 3D RIGHT-SIZED) -->
+            <div class="studio-card rounded-2xl overflow-hidden flex flex-col ring-1 ring-emerald-500/25">
+              <div class="px-4 py-3 border-b border-white/[0.07] bg-emerald-500/[0.05] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 truncate">AFTER · PackFit 3D Right-Sized Box</h3>
+                  </div>
+                  <p id="after-box-meta" class="text-xs text-zinc-200 font-mono mt-0.5 truncate">Compact Cube · 25×20×15 cm</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <div id="after-box-tabs" class="flex items-center gap-1"></div>
+                  <span id="after-void-badge" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">28% Air</span>
+                </div>
+              </div>
+              <div id="viewport-after" class="viewport-canvas-wrap">
+                <div class="absolute bottom-2.5 left-3 z-10 pointer-events-none flex items-center gap-2 text-[10px] font-mono text-zinc-400 bg-black/50 backdrop-blur px-2 py-1 rounded-md border border-white/[0.06]">
+                  <span class="inline-block w-2 h-2 rounded-sm bg-amber-400/70 border border-amber-300"></span>
+                  <span>Amber shell = Fragile cushioning</span>
+                </div>
+                <div id="after-scale-tag" class="absolute top-2.5 right-3 z-10 pointer-events-none text-[10px] font-mono text-emerald-300/90 bg-emerald-950/60 backdrop-blur px-2 py-0.5 rounded border border-emerald-500/30">
+                  1:1 Locked Scale
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ITEM PACKING BREAKDOWN TABLE -->
+          <div class="studio-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-emerald-400"></i>
+                <h3 class="text-sm font-semibold text-white">3D Item Packing Breakdown</h3>
+                <span id="breakdown-order-label" class="font-mono text-xs text-zinc-400 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.06]">CUSTOM-ORDER</span>
+              </div>
+              <span id="breakdown-weight-label" class="font-mono text-xs text-zinc-400">Total Weight: 1.70 kg · 1 Carton</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/[0.07] text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.015]">
+                    <th class="py-2.5 px-4 font-semibold">Item</th>
+                    <th class="py-2.5 px-4 font-semibold">Carton</th>
+                    <th class="py-2.5 px-4 font-semibold">Raw Size (cm)</th>
+                    <th class="py-2.5 px-4 font-semibold">Packed Orientation (cm)</th>
+                    <th class="py-2.5 px-4 font-semibold">3D Corner (X, Y, Z)</th>
+                    <th class="py-2.5 px-4 font-semibold">Fragile Cushioning</th>
+                  </tr>
+                </thead>
+                <tbody id="packing-breakdown-tbody" class="divide-y divide-white/[0.05] text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 2: WASTE IMPACT (BATCH + ANNUAL SIMULATOR)                       -->
+    <!-- ==================================================================== -->
+    <section id="tab-impact" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Batch Environmental Audit</span>
+          <h1 class="text-2xl font-bold tracking-tight text-white mt-0.5">Store-Wide Packaging Waste Impact</h1>
+          <p id="impact-subtitle" class="text-sm text-zinc-400 mt-1">Measured across 200 multi-item e-commerce orders comparing traditional manual boxing vs. PackFit 3D.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-xl">
+          <i data-lucide="scale" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>0.55 kg/m² Board · 0.94 kg CO₂e/kg · 2.10 kg CO₂e/kg LDPE</span>
+        </div>
+      </div>
+
+      <!-- 4 EXECUTIVE BATCH METRICS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="studio-card rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-400 flex items-center justify-between">
+            <span>Average Empty Air</span>
+            <i data-lucide="wind" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2 font-mono">
+            <span id="imp-void-old" class="text-lg text-rose-400 line-through">62.4%</span>
+            <span class="text-zinc-500">→</span>
+            <span id="imp-void-new" class="text-3xl font-bold text-white">31.2%</span>
+          </div>
+          <p id="imp-void-delta" class="mt-2 text-xs font-mono text-emerald-400">-31.2 percentage points</p>
+        </div>
+
+        <div class="studio-card rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-400 flex items-center justify-between">
+            <span>Total Cardboard Saved</span>
+            <i data-lucide="box" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2 font-mono">
+            <span id="imp-board-kg" class="text-3xl font-bold text-white">34.2 kg</span>
+            <span id="imp-board-pct" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">-32%</span>
+          </div>
+          <p id="imp-board-m2" class="mt-2 text-xs text-zinc-400 font-mono">62.2 m² corrugated board avoided</p>
+        </div>
+
+        <div class="studio-card rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-400 flex items-center justify-between">
+            <span>Plastic Air-Bags Eliminated</span>
+            <i data-lucide="recycle" class="w-4 h-4 text-cyan-400"></i>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2 font-mono">
+            <span id="imp-plastic-l" class="text-3xl font-bold text-white">1,840 L</span>
+          </div>
+          <p id="imp-plastic-kg" class="mt-2 text-xs text-cyan-300 font-mono">22.1 kg virgin LDPE film avoided</p>
+        </div>
+
+        <div class="studio-card rounded-2xl p-5">
+          <div class="text-xs font-medium text-zinc-400 flex items-center justify-between">
+            <span>EU &lt;40% Compliance Jump</span>
+            <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2 font-mono">
+            <span id="imp-eu-old" class="text-lg text-rose-400">12%</span>
+            <span class="text-zinc-500">→</span>
+            <span id="imp-eu-new" class="text-3xl font-bold text-emerald-400">84%</span>
+          </div>
+          <p id="imp-eu-delta" class="mt-2 text-xs text-zinc-400 font-mono">+72 pts more compliant parcels</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANNUAL STORE SCALE SIMULATOR -->
+      <div class="studio-card rounded-2xl p-5 sm:p-6 border border-emerald-500/20 bg-gradient-to-br from-[#121216] via-[#121216] to-emerald-950/20">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+              Annual Store Scale Simulator
+            </div>
+            <h2 class="text-lg font-bold text-white mt-1">Project Yearly Environmental &amp; Cost Savings</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Extrapolated directly from your active order batch metrics.</p>
+          </div>
+          <div class="w-full lg:w-96 bg-black/40 border border-white/[0.08] rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-zinc-400">Annual Shipped Volume</span>
+              <span id="annual-orders-display" class="font-mono text-sm font-bold text-emerald-400">100,000 orders/yr</span>
+            </div>
+            <input id="annual-orders-slider" type="range" min="5000" max="500000" step="5000" value="100000" class="w-full" />
+            <div class="flex justify-between text-[10px] font-mono text-zinc-500 mt-1">
+              <span>5k</span>
+              <span>100k</span>
+              <span>250k</span>
+              <span>500k</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="rounded-xl bg-black/35 border border-white/[0.06] p-4">
+            <div class="text-xs text-zinc-400">Cardboard Saved / Year</div>
+            <div id="ann-board" class="font-mono text-2xl font-bold text-white mt-1.5">17,100 kg</div>
+            <div id="ann-board-sub" class="text-[11px] text-emerald-400 font-mono mt-1">17.1 metric tons</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/[0.06] p-4">
+            <div class="text-xs text-zinc-400">Plastic Void-Fill Avoided / Year</div>
+            <div id="ann-plastic" class="font-mono text-2xl font-bold text-white mt-1.5">920,000 L</div>
+            <div id="ann-plastic-sub" class="text-[11px] text-cyan-300 font-mono mt-1">11,040 kg LDPE eliminated</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/[0.06] p-4">
+            <div class="text-xs text-zinc-400">Lifecycle CO₂e Prevented / Year</div>
+            <div id="ann-co2" class="font-mono text-2xl font-bold text-emerald-400 mt-1.5">39.3 t CO₂e</div>
+            <div id="ann-co2-sub" class="text-[11px] text-zinc-400 font-mono mt-1">39,258 kg CO₂e avoided</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/[0.06] p-4">
+            <div class="text-xs text-zinc-400">Est. Packaging &amp; DIM Savings</div>
+            <div id="ann-cost" class="font-mono text-2xl font-bold text-white mt-1.5">$118,400</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Board + filler + DIM weight</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE-BY-SIDE DARK CHART.JS VISUALIZATIONS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="studio-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Empty-Space (%) Distribution</h3>
+              <p class="text-xs text-zinc-400">Orders shifting left past the 40% EU maximum void threshold</p>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-zinc-300">Cap: 40%</span>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="chart-void-hist"></canvas>
+          </div>
+        </div>
+
+        <div class="studio-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Box Size Utilization Shift</h3>
+              <p class="text-xs text-zinc-400">Order volume moving from Large/XL cartons to right-sized Small/Medium</p>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">Right-Sized</span>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="chart-box-usage"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 3: SMART BOX FINDER (K-MEANS++ CATALOG OPTIMIZER)                -->
+    <!-- ==================================================================== -->
+    <section id="tab-finder" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Pure-JS K-Means++ 3D Envelope Clustering</span>
+          <h1 class="text-2xl font-bold tracking-tight text-white mt-0.5">Smart Box Catalog Finder</h1>
+          <p class="text-sm text-zinc-400 mt-1">Clusters your actual 3D order shapes to recommend an optimal custom box lineup—eliminating wasted inventory sizes.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-apply-custom-catalog" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition shadow-lg shadow-emerald-500/15">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            Apply Custom Boxes to 3D Lab
+          </button>
+          <button id="btn-reset-standard-catalog" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.10] text-zinc-200 font-medium text-xs transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Reset to Standard 8 Boxes
+          </button>
+        </div>
+      </div>
+
+      <!-- K-MEANS SLIDER + LIVE PREDICTED METRICS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 studio-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="kmeans-k-slider" class="text-sm font-semibold text-white">Target Custom Box Sizes (K)</label>
+              <span id="kmeans-k-display" class="font-mono text-lg font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-0.5 rounded-lg">5 Boxes</span>
+            </div>
+            <p class="text-xs text-zinc-400 mb-4">Slide between 3 and 8 cartons to balance warehouse shelf simplicity against tightest 3D fit.</p>
+            <input id="kmeans-k-slider" type="range" min="3" max="8" step="1" value="5" class="w-full" />
+            <div class="flex justify-between text-[11px] font-mono text-zinc-500 mt-1.5">
+              <span>3 (Minimal)</span>
+              <span>5 (Balanced)</span>
+              <span>8 (Ultra-Snug)</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/[0.07] text-xs text-zinc-400 flex items-center gap-2">
+            <i data-lucide="cpu" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span>Evaluated live by re-packing all loaded orders with the 6-axis 3D solver.</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="studio-card rounded-2xl p-5 flex flex-col justify-between">
+            <span class="text-xs text-zinc-400">Custom Avg Empty Air</span>
+            <div id="finder-avg-void" class="font-mono text-3xl font-bold text-white my-2">26.4%</div>
+            <span id="finder-void-vs-std" class="text-xs font-mono text-emerald-400">vs. 31.2% standard</span>
+          </div>
+          <div class="studio-card rounded-2xl p-5 flex flex-col justify-between">
+            <span class="text-xs text-zinc-400">Total Cardboard Used</span>
+            <div id="finder-board-kg" class="font-mono text-3xl font-bold text-white my-2">68.5 kg</div>
+            <span id="finder-board-vs-std" class="text-xs font-mono text-zinc-400">across 200 orders</span>
+          </div>
+          <div class="studio-card rounded-2xl p-5 flex flex-col justify-between">
+            <span class="text-xs text-zinc-400">EU &lt;40% Compliance</span>
+            <div id="finder-eu-rate" class="font-mono text-3xl font-bold text-emerald-400 my-2">89%</div>
+            <span id="finder-eu-vs-std" class="text-xs font-mono text-zinc-400">EU PPWR Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDED BOX CATALOG TABLE -->
+      <div class="studio-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-white">Recommended Custom Carton Dimensions</h3>
+          <span class="text-xs font-mono text-zinc-400">Sorted smallest → largest</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.07] text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.015]">
+                <th class="py-3 px-5 font-semibold">Box ID &amp; Tier</th>
+                <th class="py-3 px-5 font-semibold">Dimensions (L × W × H)</th>
+                <th class="py-3 px-5 font-semibold">Internal Capacity</th>
+                <th class="py-3 px-5 font-semibold">Max Weight</th>
+                <th class="py-3 px-5 font-semibold">Board Weight / Box</th>
+                <th class="py-3 px-5 font-semibold">Matched Order Share</th>
+              </tr>
+            </thead>
+            <tbody id="finder-boxes-tbody" class="divide-y divide-white/[0.05] text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 4: CSV BATCH TOOL (UPLOAD & EXPORT)                              -->
+    <!-- ==================================================================== -->
+    <section id="tab-csv" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Warehouse WMS Integration</span>
+          <h1 class="text-2xl font-bold tracking-tight text-white mt-0.5">CSV Batch Upload &amp; Manifest Export</h1>
+          <p class="text-sm text-zinc-400 mt-1">Upload your store's order spreadsheet to run instant 3D cartonization and export a ready-to-pack manifest.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-download-sample-csv" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.10] text-zinc-200 font-medium text-xs transition">
+            <i data-lucide="download" class="w-4 h-4 text-zinc-400"></i>
+            Download Sample Orders CSV
+          </button>
+          <button id="btn-export-manifest-csv" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition shadow-lg shadow-emerald-500/15">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            Export Optimized Packing Manifest CSV
+          </button>
+          <button id="btn-reset-orders-csv" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-medium text-xs transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Restore 200 Sample Orders
+          </button>
+        </div>
+      </div>
+
+      <!-- DRAG-AND-DROP CSV UPLOAD ZONE -->
+      <div id="csv-dropzone" class="studio-card rounded-2xl p-6 border-2 border-dashed border-white/[0.14] hover:border-emerald-500/50 transition-all cursor-pointer text-center bg-white/[0.015]">
+        <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" />
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="upload-cloud" class="w-6 h-6 text-emerald-400"></i>
+        </div>
+        <p class="text-sm font-semibold text-white">Drop your order CSV here, or <span class="text-emerald-400 underline underline-offset-2">browse files</span></p>
+        <p class="text-xs text-zinc-400 mt-1 font-mono">Required columns: order_id, item_id, name, length, width, height, weight, fragile</p>
+        <div id="csv-upload-status" class="mt-3 text-xs hidden"></div>
+      </div>
+
+      <!-- SEARCHABLE PER-ORDER MANIFEST TABLE -->
+      <div class="studio-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h3 class="text-sm font-semibold text-white">Per-Order Optimization Manifest</h3>
+            <span id="csv-table-count" class="font-mono text-xs text-zinc-400 bg-white/[0.05] px-2 py-0.5 rounded-md">200 orders</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="csv-search-input" type="text" placeholder="Search order ID or box..." class="pl-8 pr-3 py-1.5 rounded-lg bg-black/45 border border-white/[0.10] text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none w-52" />
+            </div>
+            <div class="flex items-center rounded-lg bg-black/45 border border-white/[0.08] p-0.5 text-xs">
+              <button data-filter="all" class="csv-filter-btn px-2.5 py-1 rounded-md bg-white/[0.10] text-white font-medium">All</button>
+              <button data-filter="pass" class="csv-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200">EU Pass</button>
+              <button data-filter="fail" class="csv-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200">EU Fail</button>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 z-10 bg-[#141419]">
+              <tr class="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-zinc-400">
+                <th class="py-3 px-4 font-semibold">Order ID</th>
+                <th class="py-3 px-4 font-semibold">Items</th>
+                <th class="py-3 px-4 font-semibold">Old Warehouse Box</th>
+                <th class="py-3 px-4 font-semibold">PackFit 3D Box</th>
+                <th class="py-3 px-4 font-semibold">Empty Air (Old → New)</th>
+                <th class="py-3 px-4 font-semibold">Cardboard Saved</th>
+                <th class="py-3 px-4 font-semibold">EU &lt;40%</th>
+                <th class="py-3 px-4 font-semibold text-right">3D View</th>
+              </tr>
+            </thead>
+            <tbody id="csv-manifest-tbody" class="divide-y divide-white/[0.05] text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-white/[0.06] py-4 px-6 text-center text-xs text-zinc-500">
+    <div class="max-w-[1520px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>PackFit 3D · Built for the <strong class="text-zinc-300">Rethinking Waste</strong> Track · 100% Client-Side 3D WebGL Bin Packing</span>
+      <span class="font-mono text-[11px] text-zinc-500">Extreme-Point 6-Rotation Solver · Pure JS K-Means++ · EU PPWR 40% Cap</span>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- APPLICATION LOGIC + 3D ENGINE + THREE.JS + CHART.JS (ES MODULE)        -->
+  <!-- ====================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. CONSTANTS, STANDARD BOX CATALOG & PRODUCT SKUS
+    // =========================================================================
+
+    const STANDARD_BOX_CATALOG = [
+      { id: 'BX-01', name: 'Small Mailer',    L: 22, W: 16, H: 10, maxWeight: 3 },
+      { id: 'BX-02', name: 'Compact Cube',    L: 25, W: 20, H: 15, maxWeight: 5 },
+      { id: 'BX-03', name: 'Medium Flat',     L: 35, W: 25, H: 12, maxWeight: 6 },
+      { id: 'BX-04', name: 'Medium Standard', L: 36, W: 28, H: 20, maxWeight: 10 },
+      { id: 'BX-05', name: 'Tall Utility',    L: 30, W: 25, H: 32, maxWeight: 10 },
+      { id: 'BX-06', name: 'Large Standard',  L: 45, W: 35, H: 25, maxWeight: 15 },
+      { id: 'BX-07', name: 'Large Deep',      L: 50, W: 40, H: 30, maxWeight: 20 },
+      { id: 'BX-08', name: 'XL Freight',      L: 60, W: 45, H: 40, maxWeight: 25 },
+    ];
+
+    const PRODUCT_CATALOG = [
+      { sku: 'SKU-HP', emoji: '🎧', name: 'Wireless Headphones', L: 19, W: 16, H: 8,  weight: 0.45, fragile: true },
+      { sku: 'SKU-BK', emoji: '📚', name: 'Hardcover Book',      L: 23, W: 16, H: 3,  weight: 0.85, fragile: false },
+      { sku: 'SKU-MG', emoji: '☕', name: 'Ceramic Mug',         L: 12, W: 10, H: 11, weight: 0.40, fragile: true },
+      { sku: 'SKU-OO', emoji: '🍾', name: 'Glass Olive Oil',     L: 8,  W: 8,  H: 26, weight: 0.95, fragile: true },
+      { sku: 'SKU-SH', emoji: '👟', name: 'Running Shoes',       L: 33, W: 21, H: 13, weight: 1.20, fragile: false },
+      { sku: 'SKU-KB', emoji: '⌨️', name: 'Mechanical Keyboard', L: 34, W: 14, H: 4,  weight: 1.10, fragile: true },
+      { sku: 'SKU-SK', emoji: '🧴', name: 'Skincare Set',        L: 15, W: 11, H: 6,  weight: 0.35, fragile: true },
+      { sku: 'SKU-HB', emoji: '🔌', name: 'USB-C Hub',           L: 14, W: 9,  H: 4,  weight: 0.25, fragile: false },
+      { sku: 'SKU-FP', emoji: '🫖', name: 'French Press',        L: 16, W: 11, H: 21, weight: 0.80, fragile: true },
+      { sku: 'SKU-YB', emoji: '🧘', name: 'Yoga Block',          L: 23, W: 15, H: 10, weight: 0.30, fragile: false },
+    ];
+
+    // Distinct matte product palette for high-contrast 3D readability on dark studio backdrop
+    const ITEM_COLORS = [
+      '#3B82F6', // Cobalt Blue
+      '#10B981', // Emerald
+      '#8B5CF6', // Violet
+      '#F97316', // Tangelo Orange
+      '#06B6D4', // Cyan
+      '#EC4899', // Magenta Pink
+      '#6366F1', // Indigo
+      '#EAB308', // Ochre Gold
+      '#14B8A6', // Teal
+      '#A855F7', // Purple
+    ];
+
+    // Environmental & Compliance Formula Constants
+    const FLAP_ALLOWANCE = 1.15;      // +15% corrugated flaps & glue tabs
+    const BOARD_KG_PER_M2 = 0.55;     // Single-wall 200# ECT corrugated cardboard
+    const PLASTIC_FILL_FRACTION = 0.65; // 65% of saved void space filled with air pillows
+    const LDPE_KG_PER_LITER = 0.012;  // 12g LDPE per liter of void fill
+    const CO2_PER_KG_BOARD = 0.94;    // kg CO2e per kg corrugated board
+    const CO2_PER_KG_LDPE = 2.10;     // kg CO2e per kg virgin LDPE film
+    const EU_VOID_CAP = 0.40;         // EU PPWR 40% maximum empty space
+
+    // =========================================================================
+    // 2. CORE 3D EXTREME-POINT BIN-PACKING ENGINE (PURE JAVASCRIPT)
+    // =========================================================================
+
+    const EPS = 1e-6;
+
+    /** Returns corrugated cardboard surface area (m²) with 15% flap allowance */
+    function calcCardboardAreaM2(box) {
+      return (2 * (box.L * box.W + box.L * box.H + box.W * box.H) * FLAP_ALLOWANCE) / 10000;
+    }
+
+    /** Returns corrugated cardboard mass (kg) */
+    function calcCardboardMassKg(box) {
+      return calcCardboardAreaM2(box) * BOARD_KG_PER_M2;
+    }
+
+    /** Returns all unique orthogonal 3D rotations [dx, dy, dz] */
+    function getSixRotations(l, w, h) {
+      const perms = [
+        [l, w, h],
+        [l, h, w],
+        [w, l, h],
+        [w, h, l],
+        [h, l, w],
+        [h, w, l],
+      ];
+      const seen = new Set();
+      const unique = [];
+      for (const p of perms) {
+        const key = `${p[0].toFixed(2)}|${p[1].toFixed(2)}|${p[2].toFixed(2)}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(p);
+        }
+      }
+      return unique;
+    }
+
+    /** Axis-Aligned Bounding Box (AABB) 3D overlap check */
+    function boxesOverlap(ax, ay, az, adx, ady, adz, b) {
+      return (
+        ax < b.x + b.dx - EPS &&
+        ax + adx > b.x + EPS &&
+        ay < b.y + b.dy - EPS &&
+        ay + ady > b.y + EPS &&
+        az < b.z + b.dz - EPS &&
+        az + adz > b.z + EPS
+      );
+    }
+
+    /**
+     * Attempts to pack a list of items into a single candidate box using
+     * 3D Extreme-Point heuristics + First-Fit Decreasing ordering.
+     * Supports all 6 rotations (optimized) or restricted orientation (naive baseline).
+     */
+    function packIntoSingleBox(items, box, fragilePadCm, allowAllRotations = true) {
+      // First-Fit Decreasing by padded volume then longest side
+      const sorted = [...items].sort((a, b) => {
+        const pa = a.fragile ? fragilePadCm : 0;
+        const pb = b.fragile ? fragilePadCm : 0;
+        const va = (a.L + pa) * (a.W + pa) * (a.H + pa);
+        const vb = (b.L + pb) * (b.W + pb) * (b.H + pb);
+        if (Math.abs(vb - va) > EPS) return vb - va;
+        return Math.max(b.L + pb, b.W + pb, b.H + pb) - Math.max(a.L + pa, a.W + pa, a.H + pa);
+      });
+
+      const placed = [];
+      const unplaced = [];
+      let currentWeight = 0;
+
+      // Candidate 3D extreme-point anchor coordinates (x: length, y: width, z: height)
+      let extremePoints = [{ x: 0, y: 0, z: 0 }];
+
+      for (const item of sorted) {
+        // Weight constraint enforcement
+        if (currentWeight + item.weight > box.maxWeight + EPS) {
+          unplaced.push(item);
+          continue;
+        }
+
+        const pad = item.fragile ? fragilePadCm : 0;
+        const pL = item.L + pad;
+        const pW = item.W + pad;
+        const pH = item.H + pad;
+
+        const rotations = allowAllRotations
+          ? getSixRotations(pL, pW, pH)
+          : [[pL, pW, pH], [pW, pL, pH]]; // Baseline warehouse worker rarely rotates items upright/sideways
+
+        let bestCandidate = null;
+
+        for (const ep of extremePoints) {
+          for (const [dx, dy, dz] of rotations) {
+            // Strict box-wall bounds check
+            if (ep.x + dx > box.L + EPS || ep.y + dy > box.W + EPS || ep.z + dz > box.H + EPS) {
+              continue;
+            }
+
+            // Strict 3D AABB collision check against all already-placed items
+            let collides = false;
+            for (const other of placed) {
+              if (boxesOverlap(ep.x, ep.y, ep.z, dx, dy, dz, other)) {
+                collides = true;
+                break;
+              }
+            }
+            if (collides) continue;
+
+            // Gravity-first bottom-left-back scoring: prefer lowest Z, tightest footprint
+            const maxX = Math.max(ep.x + dx, ...placed.map(p => p.x + p.dx));
+            const maxY = Math.max(ep.y + dy, ...placed.map(p => p.y + p.dy));
+            const maxZ = Math.max(ep.z + dz, ...placed.map(p => p.z + p.dz));
+            const score =
+              ep.z * 100000 +
+              (maxZ * maxX * maxY) * 0.25 +
+              (ep.x + ep.y) * 120 +
+              dz * 15;
+
+            if (!bestCandidate || score < bestCandidate.score) {
+              bestCandidate = {
+                x: ep.x,
+                y: ep.y,
+                z: ep.z,
+                dx,
+                dy,
+                dz,
+                pad,
+                score,
+              };
+            }
+          }
+        }
+
+        if (bestCandidate) {
+          placed.push({
+            item,
+            x: bestCandidate.x,
+            y: bestCandidate.y,
+            z: bestCandidate.z,
+            dx: bestCandidate.dx,
+            dy: bestCandidate.dy,
+            dz: bestCandidate.dz,
+            pad: bestCandidate.pad,
+          });
+          currentWeight += item.weight;
+
+          // Generate new extreme points from newly placed cuboid corners
+          const nx = bestCandidate.x + bestCandidate.dx;
+          const ny = bestCandidate.y + bestCandidate.dy;
+          const nz = bestCandidate.z + bestCandidate.dz;
+
+          const newPoints = [
+            { x: nx, y: bestCandidate.y, z: bestCandidate.z },
+            { x: bestCandidate.x, y: ny, z: bestCandidate.z },
+            { x: bestCandidate.x, y: bestCandidate.y, z: nz },
+            // Floor projections improve tight horizontal nesting next to tall items
+            { x: nx, y: bestCandidate.y, z: 0 },
+            { x: bestCandidate.x, y: ny, z: 0 },
+          ];
+
+          for (const pt of newPoints) {
+            if (pt.x < box.L - EPS && pt.y < box.W - EPS && pt.z < box.H - EPS) {
+              extremePoints.push(pt);
+            }
+          }
+
+          // Deduplicate & sort extreme points bottom-up
+          const dedup = new Map();
+          for (const pt of extremePoints) {
+            const k = `${pt.x.toFixed(2)}|${pt.y.toFixed(2)}|${pt.z.toFixed(2)}`;
+            if (!dedup.has(k)) dedup.set(k, pt);
+          }
+          extremePoints = Array.from(dedup.values()).sort((a, b) => (a.z - b.z) || (a.y - b.y) || (a.x - b.x));
+        } else {
+          unplaced.push(item);
+        }
+      }
+
+      const boxVol = box.L * box.W * box.H;
+      const rawItemsVol = placed.reduce((acc, p) => acc + p.item.L * p.item.W * p.item.H, 0);
+      const voidRatio = boxVol > 0 ? Math.max(0, (boxVol - rawItemsVol) / boxVol) : 0;
+
+      return {
+        box,
+        placed,
+        unplaced,
+        totalWeight: currentWeight,
+        boxVol,
+        rawItemsVol,
+        emptyVol: Math.max(0, boxVol - rawItemsVol),
+        voidRatio,
+        euCompliant: voidRatio <= EU_VOID_CAP + 1e-6,
+        cardboardAreaM2: calcCardboardAreaM2(box),
+        cardboardMassKg: calcCardboardMassKg(box),
+      };
+    }
+
+    /** Aggregates metrics across 1 or more packed boxes for a single order */
+    function buildOrderPackResult(orderId, packedBoxes) {
+      const totalBoxVol = packedBoxes.reduce((s, b) => s + b.boxVol, 0);
+      const totalRawVol = packedBoxes.reduce((s, b) => s + b.rawItemsVol, 0);
+      const totalEmptyVol = Math.max(0, totalBoxVol - totalRawVol);
+      const voidRatio = totalBoxVol > 0 ? totalEmptyVol / totalBoxVol : 0;
+      const totalCardboardKg = packedBoxes.reduce((s, b) => s + b.cardboardMassKg, 0);
+      const totalCardboardM2 = packedBoxes.reduce((s, b) => s + b.cardboardAreaM2, 0);
+      const totalWeight = packedBoxes.reduce((s, b) => s + b.totalWeight, 0);
+      const itemCount = packedBoxes.reduce((s, b) => s + b.placed.length, 0);
+
+      return {
+        orderId,
+        packedBoxes,
+        boxCount: packedBoxes.length,
+        primaryBoxName: packedBoxes.length === 1
+          ? packedBoxes[0].box.name
+          : `${packedBoxes[0].box.name} (+${packedBoxes.length - 1})`,
+        totalBoxVol,
+        totalRawVol,
+        totalEmptyVol,
+        voidRatio,
+        euCompliant: voidRatio <= EU_VOID_CAP + 1e-6,
+        totalCardboardKg,
+        totalCardboardM2,
+        totalWeight,
+        itemCount,
+      };
+    }
+
+    /**
+     * PackFit 3D Optimized Packer:
+     * Finds the smallest feasible box (minimizing void space & cardboard),
+     * automatically splitting heavy/oversized orders into multiple cartons safely.
+     */
+    function packOrderOptimized(orderId, items, catalog, fragilePadCm) {
+      if (!items.length) return buildOrderPackResult(orderId, []);
+
+      const sortedCatalog = [...catalog].sort((a, b) => (a.L * a.W * a.H) - (b.L * b.W * b.H));
+      let remaining = [...items];
+      const packedBoxes = [];
+      let guard = 0;
+
+      while (remaining.length > 0 && guard < 12) {
+        guard++;
+        // 1. Try to fit ALL remaining items in the smallest single box
+        let fullFit = null;
+        for (const box of sortedCatalog) {
+          const attempt = packIntoSingleBox(remaining, box, fragilePadCm, true);
+          if (attempt.unplaced.length === 0) {
+            fullFit = attempt;
+            break;
+          }
+        }
+        if (fullFit) {
+          packedBoxes.push(fullFit);
+          remaining = [];
+          break;
+        }
+
+        // 2. Otherwise split safely: pack maximum items in largest box, then shrink-fit that subset
+        const largestBox = sortedCatalog[sortedCatalog.length - 1];
+        const splitAttempt = packIntoSingleBox(remaining, largestBox, fragilePadCm, true);
+
+        if (splitAttempt.placed.length === 0) {
+          // Edge case: custom item slightly larger than largest catalog box -> synthesize custom snug carton
+          const item = remaining.shift();
+          const pad = item.fragile ? fragilePadCm : 0;
+          const customBox = {
+            id: 'BX-CUSTOM',
+            name: 'Oversize Custom',
+            L: Math.ceil(item.L + pad + 1),
+            W: Math.ceil(item.W + pad + 1),
+            H: Math.ceil(item.H + pad + 1),
+            maxWeight: Math.max(25, Math.ceil(item.weight + 2)),
+          };
+          packedBoxes.push(packIntoSingleBox([item], customBox, fragilePadCm, true));
+          continue;
+        }
+
+        const subsetItems = splitAttempt.placed.map(p => p.item);
+        let bestSubsetBox = splitAttempt;
+        for (const box of sortedCatalog) {
+          const tighten = packIntoSingleBox(subsetItems, box, fragilePadCm, true);
+          if (tighten.unplaced.length === 0) {
+            bestSubsetBox = tighten;
+            break;
+          }
+        }
+        packedBoxes.push(bestSubsetBox);
+        remaining = splitAttempt.unplaced;
+      }
+
+      return buildOrderPackResult(orderId, packedBoxes);
+    }
+
+    /**
+     * Baseline Warehouse Packer:
+     * Simulates traditional manual warehouse over-boxing where pickers grab a
+     * carton 1–2 tiers larger than needed without 3D rotation optimization.
+     */
+    function packOrderBaseline(orderId, items, catalog, fragilePadCm) {
+      if (!items.length) return buildOrderPackResult(orderId, []);
+
+      const sortedCatalog = [...catalog].sort((a, b) => (a.L * a.W * a.H) - (b.L * b.W * b.H));
+      const optRes = packOrderOptimized(orderId, items, sortedCatalog, fragilePadCm);
+
+      // If single box fits, find its index and step up 1–2 tiers to simulate real manual over-boxing
+      if (optRes.packedBoxes.length === 1) {
+        const optBoxId = optRes.packedBoxes[0].box.id;
+        const optIdx = sortedCatalog.findIndex(b => b.id === optBoxId);
+
+        if (optIdx >= 0) {
+          // Typical warehouse habit: small/medium orders get dropped into Medium Standard / Large Standard / Large Deep
+          const tierBump = optIdx <= 2 ? 2 : (optIdx <= 5 ? 1 : 0);
+          const targetIdx = Math.min(sortedCatalog.length - 1, optIdx + tierBump);
+
+          for (let idx = targetIdx; idx < sortedCatalog.length; idx++) {
+            const attempt = packIntoSingleBox(items, sortedCatalog[idx], fragilePadCm, false);
+            if (attempt.unplaced.length === 0) {
+              return buildOrderPackResult(orderId, [attempt]);
+            }
+          }
+          // Fallback with full rotation in bumped box if naive orientation didn't fit
+          const fallback = packIntoSingleBox(items, sortedCatalog[targetIdx], fragilePadCm, true);
+          if (fallback.unplaced.length === 0) {
+            return buildOrderPackResult(orderId, [fallback]);
+          }
+        }
+      }
+
+      // Multi-box orders: pack each box one tier larger if available
+      const bumpedBoxes = optRes.packedBoxes.map(pb => {
+        const idx = sortedCatalog.findIndex(b => b.id === pb.box.id);
+        const targetIdx = idx >= 0 ? Math.min(sortedCatalog.length - 1, idx + 1) : sortedCatalog.length - 1;
+        const subset = pb.placed.map(p => p.item);
+        const att = packIntoSingleBox(subset, sortedCatalog[targetIdx], fragilePadCm, true);
+        return att.unplaced.length === 0 ? att : pb;
+      });
+      return buildOrderPackResult(orderId, bumpedBoxes);
+    }
+
+    /** Computes exact environmental waste comparison between Baseline and Optimized results */
+    function compareOrderPair(baseRes, optRes) {
+      const cardboardSavedKg = Math.max(0, baseRes.totalCardboardKg - optRes.totalCardboardKg);
+      const cardboardSavedG = cardboardSavedKg * 1000;
+      const cardboardReductionPct = baseRes.totalCardboardKg > 0
+        ? (cardboardSavedKg / baseRes.totalCardboardKg) * 100
+        : 0;
+
+      const savedEmptyLiters = Math.max(0, baseRes.totalEmptyVol - optRes.totalEmptyVol) / 1000;
+      const plasticAvoidedLiters = savedEmptyLiters * PLASTIC_FILL_FRACTION;
+      const plasticAvoidedKg = plasticAvoidedLiters * LDPE_KG_PER_LITER;
+      const co2AvoidedKg = (cardboardSavedKg * CO2_PER_KG_BOARD) + (plasticAvoidedKg * CO2_PER_KG_LDPE);
+      const voidDropPts = (baseRes.voidRatio - optRes.voidRatio) * 100;
+
+      return {
+        cardboardSavedKg,
+        cardboardSavedG,
+        cardboardReductionPct,
+        savedEmptyLiters,
+        plasticAvoidedLiters,
+        plasticAvoidedKg,
+        co2AvoidedKg,
+        voidDropPts,
+      };
+    }
+
+    // =========================================================================
+    // 3. DETERMINISTIC 200-ORDER SYNTHETIC E-COMMERCE GENERATOR
+    // =========================================================================
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function generateSyntheticOrders(count = 200, seed = 202604) {
+      const rand = mulberry32(seed);
+      const orders = [];
+
+      // Weighted realistic basket sizes (1 to 5 items)
+      const sizeWeights = [0.20, 0.34, 0.26, 0.14, 0.06];
+
+      for (let i = 0; i < count; i++) {
+        const orderId = `ORD-${1001 + i}`;
+        const r = rand();
+        let cum = 0;
+        let numItems = 2;
+        for (let k = 0; k < sizeWeights.length; k++) {
+          cum += sizeWeights[k];
+          if (r <= cum) {
+            numItems = k + 1;
+            break;
+          }
+        }
+
+        const items = [];
+        for (let j = 0; j < numItems; j++) {
+          const sku = PRODUCT_CATALOG[Math.floor(rand() * PRODUCT_CATALOG.length)];
+          items.push({
+            itemId: `${orderId}-I${j + 1}`,
+            sku: sku.sku,
+            emoji: sku.emoji,
+            name: sku.name,
+            L: sku.L,
+            W: sku.W,
+            H: sku.H,
+            weight: sku.weight,
+            fragile: sku.fragile,
+          });
+        }
+        orders.push({ orderId, items });
+      }
+      return orders;
+    }
+
+    // =========================================================================
+    // 4. PURE-JS K-MEANS++ SMART BOX CATALOG OPTIMIZER
+    // =========================================================================
+
+    function computeOrderEnvelope(items, fragilePadCm) {
+      let maxA = 0, maxB = 0, maxC = 0;
+      let totalVol = 0;
+      let totalWeight = 0;
+
+      for (const it of items) {
+        const pad = it.fragile ? fragilePadCm : 0;
+        const dims = [it.L + pad, it.W + pad, it.H + pad].sort((a, b) => b - a);
+        maxA = Math.max(maxA, dims[0]);
+        maxB = Math.max(maxB, dims[1]);
+        maxC = Math.max(maxC, dims[2]);
+        totalVol += dims[0] * dims[1] * dims[2];
+        totalWeight += it.weight;
+      }
+
+      // Compute tight 3D envelope expanding height/width smoothly to accommodate multi-item volume
+      const targetVol = totalVol * 1.18;
+      let L = Math.max(maxA, Math.cbrt(targetVol) * 1.25);
+      let W = Math.max(maxB, Math.cbrt(targetVol) * 0.95);
+      let H = Math.max(maxC, targetVol / Math.max(1, L * W));
+      const sorted = [L, W, H].sort((a, b) => b - a);
+      return { vec: sorted, weight: totalWeight };
+    }
+
+    function runKMeansCatalogOptimizer(orders, k, fragilePadCm) {
+      const rand = mulberry32(99100 + k * 37);
+      const envelopes = orders.map(o => computeOrderEnvelope(o.items, fragilePadCm));
+      const points = envelopes.map(e => e.vec);
+
+      const distSq = (a, b) =>
+        (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+
+      // 1. K-Means++ deterministic initialization
+      const centroids = [];
+      centroids.push([...points[Math.floor(rand() * points.length)]]);
+
+      while (centroids.length < k) {
+        const distances = points.map(p => {
+          let minD = Infinity;
+          for (const c of centroids) {
+            const d = distSq(p, c);
+            if (d < minD) minD = d;
+          }
+          return minD;
+        });
+        const sumD = distances.reduce((a, b) => a + b, 0);
+        if (sumD <= EPS) {
+          centroids.push([...points[Math.floor(rand() * points.length)]]);
+          continue;
+        }
+        let target = rand() * sumD;
+        let chosen = 0;
+        for (let i = 0; i < distances.length; i++) {
+          target -= distances[i];
+          if (target <= 0) {
+            chosen = i;
+            break;
+          }
+        }
+        centroids.push([...points[chosen]]);
+      }
+
+      // 2. Lloyd's iterative refinement
+      let assignments = new Array(points.length).fill(0);
+      for (let iter = 0; iter < 30; iter++) {
+        let changed = false;
+        for (let i = 0; i < points.length; i++) {
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          for (let c = 0; c < k; c++) {
+            const d = distSq(points[i], centroids[c]);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = c;
+            }
+          }
+          if (assignments[i] !== bestIdx) {
+            assignments[i] = bestIdx;
+            changed = true;
+          }
+        }
+        if (!changed) break;
+
+        for (let c = 0; c < k; c++) {
+          const clusterPts = [];
+          for (let i = 0; i < points.length; i++) {
+            if (assignments[i] === c) clusterPts.push(points[i]);
+          }
+          if (clusterPts.length > 0) {
+            // Use 75th percentile within each cluster so boxes fit most orders in that cluster snugly
+            const dimPercentile = (dimIdx) => {
+              const vals = clusterPts.map(p => p[dimIdx]).sort((a, b) => a - b);
+              const idx = Math.min(vals.length - 1, Math.floor(vals.length * 0.72));
+              return vals[idx];
+            };
+            centroids[c] = [dimPercentile(0), dimPercentile(1), dimPercentile(2)];
+          }
+        }
+      }
+
+      // Build sorted custom carton objects
+      const rawBoxes = centroids.map((c, idx) => {
+        const clusterWeights = [];
+        for (let i = 0; i < envelopes.length; i++) {
+          if (assignments[i] === idx) clusterWeights.push(envelopes[i].weight);
+        }
+        const maxW = clusterWeights.length ? Math.max(...clusterWeights) : 8;
+        const dims = c.map(v => Math.max(10, Math.ceil(v + 1))).sort((a, b) => b - a);
+        return {
+          L: dims[0],
+          W: dims[1],
+          H: dims[2],
+          maxWeight: Math.max(4, Math.ceil(maxW + 3)),
+        };
+      });
+
+      // Ensure largest box comfortably covers extreme multi-item orders
+      const maxL = Math.max(...points.map(p => p[0]));
+      const maxW = Math.max(...points.map(p => p[1]));
+      const maxH = Math.max(...points.map(p => p[2]));
+      rawBoxes.sort((a, b) => (a.L * a.W * a.H) - (b.L * b.W * b.H));
+      const topBox = rawBoxes[rawBoxes.length - 1];
+      topBox.L = Math.max(topBox.L, Math.ceil(maxL + 2));
+      topBox.W = Math.max(topBox.W, Math.ceil(maxW + 2));
+      topBox.H = Math.max(topBox.H, Math.ceil(maxH + 2));
+      topBox.maxWeight = Math.max(topBox.maxWeight, 25);
+
+      const tierNames = ['Micro Fit', 'Compact Fit', 'Slim Mid', 'Standard Mid', 'Tall Fit', 'Large Fit', 'Deep Large', 'Max Freight'];
+      const recommendedBoxes = rawBoxes.map((b, i) => ({
+        id: `CX-0${i + 1}`,
+        name: `Custom ${tierNames[i] || `Size ${i + 1}`}`,
+        L: b.L,
+        W: b.W,
+        H: b.H,
+        maxWeight: b.maxWeight,
+      }));
+
+      // Actually evaluate every order using the real 3D solver against this custom catalog
+      const evalResults = orders.map(o => packOrderOptimized(o.orderId, o.items, recommendedBoxes, fragilePadCm));
+      const usageCounts = {};
+      recommendedBoxes.forEach(b => usageCounts[b.id] = 0);
+
+      let sumVoid = 0;
+      let sumBoardKg = 0;
+      let euPasses = 0;
+
+      for (const r of evalResults) {
+        sumVoid += r.voidRatio;
+        sumBoardKg += r.totalCardboardKg;
+        if (r.euCompliant) euPasses++;
+        for (const pb of r.packedBoxes) {
+          if (usageCounts[pb.box.id] !== undefined) usageCounts[pb.box.id]++;
+        }
+      }
+
+      return {
+        recommendedBoxes,
+        usageCounts,
+        avgVoid: evalResults.length ? sumVoid / evalResults.length : 0,
+        totalBoardKg: sumBoardKg,
+        euComplianceRate: evalResults.length ? euPasses / evalResults.length : 0,
+      };
+    }
+
+    // =========================================================================
+    // 5. THREE.JS STUDIO 3D SCENE RENDERER (LOCKED 1:1 SCALE + ANIMATIONS)
+    // =========================================================================
+
+    class BoxScene3D {
+      constructor(containerEl, themeColorHex) {
+        this.container = containerEl;
+        this.themeColor = new THREE.Color(themeColorHex);
+        this.itemGroups = []; // Animated item wrappers
+        this.pickables = [];  // Raycast targets for hover tooltips
+        this.exploded = false;
+        this.animStart = 0;
+        this.animDuration = 750;
+        this.isAnimatingDrop = false;
+        this.boxCenter = new THREE.Vector3(0, 0, 0);
+
+        // Scene & Camera
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(38, 1, 0.5, 1200);
+
+        // Renderer
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.08;
+        this.renderer.domElement.style.display = 'block';
+        this.renderer.domElement.style.width = '100%';
+        this.renderer.domElement.style.height = '100%';
+        this.container.appendChild(this.renderer.domElement);
+
+        // Studio Lighting Setup
+        const hemi = new THREE.HemisphereLight(0xf8fafc, 0x18181b, 0.95);
+        this.scene.add(hemi);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        keyLight.position.set(80, 140, 95);
+        this.scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+        fillLight.position.set(-90, 60, -70);
+        this.scene.add(fillLight);
+
+        // OrbitControls
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.06;
+        this.controls.autoRotate = true;
+        this.controls.autoRotateSpeed = 1.15;
+        this.controls.maxPolarAngle = Math.PI / 2 - 0.02;
+        this.controls.minDistance = 20;
+        this.controls.maxDistance = 300;
+
+        // Content Root Group
+        this.rootGroup = new THREE.Group();
+        this.scene.add(this.rootGroup);
+
+        // Grid floor (created dynamically on scale update)
+        this.gridHelper = null;
+
+        // Raycaster for hover inspection
+        this.raycaster = new THREE.Raycaster();
+        this.pointer = new THREE.Vector2(-99, -99);
+        this.hoveredMesh = null;
+
+        this._bindPointerEvents();
+        this._initResizeObserver();
+      }
+
+      _bindPointerEvents() {
+        const tooltip = document.getElementById('three-tooltip');
+        const dom = this.renderer.domElement;
+
+        dom.addEventListener('pointermove', (e) => {
+          const rect = dom.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+          this.raycaster.setFromCamera(this.pointer, this.camera);
+          const hits = this.raycaster.intersectObjects(this.pickables, false);
+
+          if (hits.length > 0) {
+            const hit = hits[0].object;
+            const meta = hit.userData;
+            if (this.hoveredMesh && this.hoveredMesh !== hit) {
+              this.hoveredMesh.material.emissiveIntensity = 0.0;
+            }
+            this.hoveredMesh = hit;
+            hit.material.emissive.setHex(0xffffff);
+            hit.material.emissiveIntensity = 0.15;
+
+            dom.style.cursor = 'pointer';
+            tooltip.innerHTML = `
+              <div class="flex items-center gap-2 font-semibold text-white mb-1">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${meta.color}"></span>
+                <span>${meta.emoji || '📦'} ${meta.name}</span>
+              </div>
+              <div class="font-mono text-[11px] text-zinc-300 space-y-0.5">
+                <div>Raw Size: <span class="text-white">${meta.rawDims} cm</span></div>
+                <div>Packed: <span class="text-white">${meta.packedDims} cm</span></div>
+                <div>Coords: <span class="text-emerald-300">${meta.coords}</span></div>
+                <div>Weight: <span class="text-white">${meta.weight.toFixed(2)} kg</span></div>
+                ${meta.fragile
+                  ? `<div class="text-amber-300 pt-0.5">★ Fragile (+${meta.pad.toFixed(1)} cm aura)</div>`
+                  : `<div class="text-zinc-400 pt-0.5">Standard Protection</div>`
+                }
+              </div>
+            `;
+            tooltip.style.left = `${Math.min(window.innerWidth - 240, e.clientX + 16)}px`;
+            tooltip.style.top = `${Math.max(12, e.clientY - 12)}px`;
+            tooltip.style.opacity = '1';
+          } else {
+            this._clearHover();
+          }
+        });
+
+        dom.addEventListener('pointerleave', () => this._clearHover());
+      }
+
+      _clearHover() {
+        const tooltip = document.getElementById('three-tooltip');
+        if (this.hoveredMesh) {
+          this.hoveredMesh.material.emissiveIntensity = 0.0;
+          this.hoveredMesh = null;
+        }
+        this.renderer.domElement.style.cursor = 'grab';
+        tooltip.style.opacity = '0';
+      }
+
+      _initResizeObserver() {
+        this.resizeObserver = new ResizeObserver(() => this.resize());
+        this.resizeObserver.observe(this.container);
+        this.resize();
+      }
+
+      resize() {
+        const w = this.container.clientWidth;
+        const h = this.container.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h, false);
+      }
+
+      setAutoRotate(enabled) {
+        this.controls.autoRotate = enabled;
+      }
+
+      setExploded(enabled) {
+        this.exploded = enabled;
+      }
+
+      replayDrop() {
+        this.animStart = performance.now();
+        this.isAnimatingDrop = true;
+      }
+
+      _clearRoot() {
+        while (this.rootGroup.children.length > 0) {
+          const obj = this.rootGroup.children[0];
+          this.rootGroup.remove(obj);
+          obj.traverse((child) => {
+            if (child.geometry) child.geometry.dispose();
+            if (child.material) {
+              if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+              else child.material.dispose();
+            }
+          });
+        }
+        this.itemGroups = [];
+        this.pickables = [];
+        this.hoveredMesh = null;
+      }
+
+      /**
+       * Renders a packed box on a SHARED 3D spatial scale so comparing Before vs After
+       * visually communicates exact carton shrinkage.
+       */
+      renderPackedBox(packedBox, sharedMaxDim, colorMap, triggerDrop = true) {
+        this._clearRoot();
+        if (!packedBox) return;
+
+        const { box, placed } = packedBox;
+        // Map packing coordinates (x=L, y=W, z=H) -> Three.js Y-up (X=x-L/2, Y=z, Z=y-W/2)
+        const offsetX = -box.L / 2;
+        const offsetZ = -box.W / 2;
+        this.boxCenter.set(0, box.H / 2, 0);
+
+        // 1. Fixed-scale Studio Floor Grid (same tile density in both viewports!)
+        const gridSize = Math.max(80, Math.ceil(sharedMaxDim * 2.1 / 10) * 10);
+        const gridDivs = Math.max(16, Math.round(gridSize / 5)); // 5cm per square!
+        const grid = new THREE.GridHelper(gridSize, gridDivs, 0x2e2e38, 0x1a1a22);
+        grid.position.y = -0.15;
+        this.rootGroup.add(grid);
+
+        // Subtle dark floor shadow plane under carton
+        const shadowGeo = new THREE.PlaneGeometry(box.L * 1.06, box.W * 1.06);
+        const shadowMat = new THREE.MeshBasicMaterial({
+          color: this.themeColor,
+          transparent: true,
+          opacity: 0.08,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
+        const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = -0.05;
+        this.rootGroup.add(shadowPlane);
+
+        // 2. Outer Shipping Carton Translucent Walls + Crisp Wireframe Edges
+        const boxGeo = new THREE.BoxGeometry(box.L, box.H, box.W);
+        const wallMat = new THREE.MeshPhysicalMaterial({
+          color: this.themeColor,
+          transparent: true,
+          opacity: 0.07,
+          roughness: 0.35,
+          metalness: 0.05,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
+        const outerWall = new THREE.Mesh(boxGeo, wallMat);
+        outerWall.position.set(0, box.H / 2, 0);
+        this.rootGroup.add(outerWall);
+
+        const outerEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(boxGeo),
+          new THREE.LineBasicMaterial({
+            color: this.themeColor,
+            transparent: true,
+            opacity: 0.92,
+          })
+        );
+        outerEdges.position.set(0, box.H / 2, 0);
+        this.rootGroup.add(outerEdges);
+
+        // 3. Packed 3D Product Cuboids + Fragile Amber Cushioning Shells
+        placed.forEach((p, idx) => {
+          const itemGroup = new THREE.Group();
+          const targetX = offsetX + p.x + p.dx / 2;
+          const targetY = p.z + p.dz / 2;
+          const targetZ = offsetZ + p.y + p.dy / 2;
+
+          const colorHex = colorMap.get(p.item.itemId) || ITEM_COLORS[idx % ITEM_COLORS.length];
+
+          // Inner solid product dimensions (subtract fragile padding so inner box is true product size)
+          const innerDx = Math.max(1.2, p.dx - p.pad);
+          const innerDy = Math.max(1.2, p.dy - p.pad);
+          const innerDz = Math.max(1.2, p.dz - p.pad);
+
+          const prodGeo = new THREE.BoxGeometry(innerDx, innerDz, innerDy);
+          const prodMat = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(colorHex),
+            roughness: 0.52,
+            metalness: 0.08,
+            transparent: true,
+            opacity: 0.95,
+          });
+          const prodMesh = new THREE.Mesh(prodGeo, prodMat);
+          prodMesh.userData = {
+            name: p.item.name,
+            emoji: p.item.emoji,
+            color: colorHex,
+            rawDims: `${p.item.L} × ${p.item.W} × ${p.item.H}`,
+            packedDims: `${p.dx.toFixed(1)} × ${p.dy.toFixed(1)} × ${p.dz.toFixed(1)}`,
+            coords: `(${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)})`,
+            weight: p.item.weight,
+            fragile: p.item.fragile,
+            pad: p.pad,
+          };
+          itemGroup.add(prodMesh);
+          this.pickables.push(prodMesh);
+
+          // Crisp dark-edge outlines on each product cuboid
+          const prodEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(prodGeo),
+            new THREE.LineBasicMaterial({ color: 0x09090b, transparent: true, opacity: 0.65 })
+          );
+          itemGroup.add(prodEdges);
+
+          // Translucent Amber Bubble-Wrap Aura around Fragile Items
+          if (p.item.fragile && p.pad > 0.05) {
+            const auraGeo = new THREE.BoxGeometry(p.dx, p.dz, p.dy);
+            const auraMat = new THREE.MeshBasicMaterial({
+              color: 0xf59e0b,
+              transparent: true,
+              opacity: 0.16,
+              depthWrite: false,
+            });
+            const auraMesh = new THREE.Mesh(auraGeo, auraMat);
+            itemGroup.add(auraMesh);
+
+            const auraEdges = new THREE.LineSegments(
+              new THREE.EdgesGeometry(auraGeo),
+              new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.72 })
+            );
+            itemGroup.add(auraEdges);
+          }
+
+          // Compute exploded vector away from box center
+          const targetPos = new THREE.Vector3(targetX, targetY, targetZ);
+          const dir = targetPos.clone().sub(this.boxCenter);
+          if (dir.lengthSq() < 0.01) dir.set(0, 1, 0);
+          dir.normalize();
+          const explodedPos = targetPos.clone().addScaledVector(dir, Math.max(8, sharedMaxDim * 0.24));
+          explodedPos.y = Math.max(targetY + 4, explodedPos.y);
+
+          itemGroup.position.copy(targetPos);
+          this.rootGroup.add(itemGroup);
+
+          this.itemGroups.push({
+            group: itemGroup,
+            targetPos,
+            explodedPos,
+            dropHeight: Math.max(35, sharedMaxDim * 1.15),
+            delayMs: idx * 95,
+          });
+        });
+
+        // 4. Lock Camera Distance to Shared Scale across Both Viewports!
+        const camDist = Math.max(58, sharedMaxDim * 1.95);
+        this.camera.position.set(camDist * 0.85, camDist * 0.66, camDist * 0.85);
+        this.controls.target.set(0, sharedMaxDim * 0.26, 0);
+        this.controls.update();
+
+        if (triggerDrop) {
+          this.replayDrop();
+        }
+      }
+
+      tick(now) {
+        this.controls.update();
+
+        // Smooth staggered drop-in & exploded view interpolation
+        for (const entry of this.itemGroups) {
+          const desired = this.exploded ? entry.explodedPos : entry.targetPos;
+
+          if (this.isAnimatingDrop) {
+            const elapsed = now - this.animStart - entry.delayMs;
+            if (elapsed <= 0) {
+              entry.group.position.set(desired.x, desired.y + entry.dropHeight, desired.z);
+            } else {
+              const t = Math.min(1, elapsed / this.animDuration);
+              // Smooth cubic ease-out with gentle landing settle
+              const ease = 1 - Math.pow(1 - t, 3);
+              const yPos = desired.y + entry.dropHeight * (1 - ease);
+              entry.group.position.set(desired.x, yPos, desired.z);
+            }
+          } else {
+            entry.group.position.lerp(desired, 0.14);
+          }
+        }
+
+        if (this.isAnimatingDrop && this.itemGroups.length > 0) {
+          const maxFinish = this.animStart + this.itemGroups[this.itemGroups.length - 1].delayMs + this.animDuration + 40;
+          if (now > maxFinish) {
+            this.isAnimatingDrop = false;
+          }
+        }
+
+        this.renderer.render(this.scene, this.camera);
+      }
+    }
+
+    // =========================================================================
+    // 6. APPLICATION STATE & REACTIVE CONTROLLERS
+    // =========================================================================
+
+    const state = {
+      activeTab: 'lab',
+      labMode: 'build', // 'build' | 'sample'
+      fragilePadCm: 2.0,
+      autoRotate: true,
+      explodedView: false,
+
+      // Active carton catalog (can be swapped to Custom K-Means++ boxes!)
+      activeCatalog: [...STANDARD_BOX_CATALOG],
+      isCustomCatalog: false,
+
+      // Build-Your-Own Order Cart (preloaded with Wireless Headphones, Hardcover Book, Ceramic Mug)
+      cartQuantities: {
+        'SKU-HP': 1,
+        'SKU-BK': 1,
+        'SKU-MG': 1,
+      },
+      customItems: [],
+
+      // 200-Order Dataset (or uploaded CSV dataset)
+      orders: [],
+      isCustomOrders: false,
+      selectedSampleOrderId: 'ORD-1003',
+      selectedBeforeBoxIdx: 0,
+      selectedAfterBoxIdx: 0,
+
+      // Cached Batch Evaluation Results
+      batchEvaluations: [],
+      batchSummary: null,
+
+      // Smart Box Finder state
+      kmeansK: 5,
+      latestFinderResult: null,
+
+      // CSV table filters
+      csvFilter: 'all',
+      csvSearch: '',
+    };
+
+    // Three.js Viewport Instances
+    let sceneBefore = null;
+    let sceneAfter = null;
+
+    // Chart.js Instances
+    let chartVoidHist = null;
+    let chartBoxUsage = null;
+
+    // =========================================================================
+    // 7. UTILITY HELPERS (TOASTS, FORMATTING, CSV PARSER)
+    // =========================================================================
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-500/40 text-rose-100',
+        info: 'bg-zinc-900/95 border-white/15 text-zinc-100',
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border text-xs font-medium shadow-2xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function fmtNum(n, decimals = 0) {
+      return Number(n).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    /** Robust RFC-4180 style CSV line parser */
+    function parseCSV(text) {
+      const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(l => l.trim().length > 0);
+      if (lines.length < 2) throw new Error('CSV must have a header row and at least one data row.');
+
+      const splitLine = (line) => {
+        const result = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            result.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      };
+
+      const headers = splitLine(lines[0]).map(h => h.toLowerCase().trim());
+      const required = ['order_id', 'item_id', 'name', 'length', 'width', 'height', 'weight'];
+      const missing = required.filter(col => !headers.includes(col));
+      if (missing.length > 0) {
+        throw new Error(`Missing required CSV columns: ${missing.join(', ')}`);
+      }
+
+      const idxMap = Object.fromEntries(headers.map((h, i) => [h, i]));
+      const ordersMap = new Map();
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        if (cols.length < required.length) continue;
+
+        const orderId = cols[idxMap['order_id']];
+        const itemId = cols[idxMap['item_id']] || `${orderId}-I${i}`;
+        const name = cols[idxMap['name']] || 'Product';
+        const L = parseFloat(cols[idxMap['length']]);
+        const W = parseFloat(cols[idxMap['width']]);
+        const H = parseFloat(cols[idxMap['height']]);
+        const weight = parseFloat(cols[idxMap['weight']]);
+        const rawFrag = idxMap['fragile'] !== undefined ? (cols[idxMap['fragile']] || '').toLowerCase() : 'false';
+        const fragile = ['true', '1', 'yes', 'y'].includes(rawFrag);
+
+        if (!orderId || isNaN(L) || isNaN(W) || isNaN(H) || isNaN(weight) || L <= 0 || W <= 0 || H <= 0) {
+          continue;
+        }
+
+        if (!ordersMap.has(orderId)) ordersMap.set(orderId, []);
+        ordersMap.get(orderId).push({
+          itemId,
+          emoji: fragile ? '🛡️' : '📦',
+          name,
+          L,
+          W,
+          H,
+          weight,
+          fragile,
+        });
+      }
+
+      if (ordersMap.size === 0) {
+        throw new Error('No valid order rows found in CSV.');
+      }
+
+      return Array.from(ordersMap.entries()).map(([orderId, items]) => ({ orderId, items }));
+    }
+
+    function downloadFile(filename, content, mimeType = 'text/csv;charset=utf-8;') {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 8. BATCH EVALUATION ENGINE
+    // =========================================================================
+
+    function recomputeBatch() {
+      const catalog = state.activeCatalog;
+      const pad = state.fragilePadCm;
+
+      const evals = [];
+      let sumBaseVoid = 0, sumOptVoid = 0;
+      let sumBaseBoardKg = 0, sumOptBoardKg = 0;
+      let sumBaseBoardM2 = 0, sumOptBoardM2 = 0;
+      let sumPlasticL = 0, sumPlasticKg = 0, sumCo2Kg = 0;
+      let sumSavedBoxVolL = 0;
+      let baseEuPass = 0, optEuPass = 0;
+
+      const baseBoxCounts = {};
+      const optBoxCounts = {};
+      catalog.forEach(b => {
+        baseBoxCounts[b.name] = 0;
+        optBoxCounts[b.name] = 0;
+      });
+
+      for (const order of state.orders) {
+        const base = packOrderBaseline(order.orderId, order.items, catalog, pad);
+        const opt = packOrderOptimized(order.orderId, order.items, catalog, pad);
+        const diff = compareOrderPair(base, opt);
+
+        sumBaseVoid += base.voidRatio;
+        sumOptVoid += opt.voidRatio;
+        sumBaseBoardKg += base.totalCardboardKg;
+        sumOptBoardKg += opt.totalCardboardKg;
+        sumBaseBoardM2 += base.totalCardboardM2;
+        sumOptBoardM2 += opt.totalCardboardM2;
+        sumPlasticL += diff.plasticAvoidedLiters;
+        sumPlasticKg += diff.plasticAvoidedKg;
+        sumCo2Kg += diff.co2AvoidedKg;
+        sumSavedBoxVolL += Math.max(0, base.totalBoxVol - opt.totalBoxVol) / 1000;
+
+        if (base.euCompliant) baseEuPass++;
+        if (opt.euCompliant) optEuPass++;
+
+        for (const pb of base.packedBoxes) {
+          baseBoxCounts[pb.box.name] = (baseBoxCounts[pb.box.name] || 0) + 1;
+        }
+        for (const pb of opt.packedBoxes) {
+          optBoxCounts[pb.box.name] = (optBoxCounts[pb.box.name] || 0) + 1;
+        }
+
+        evals.push({ order, base, opt, diff });
+      }
+
+      const n = Math.max(1, evals.length);
+      const cardboardSavedKg = Math.max(0, sumBaseBoardKg - sumOptBoardKg);
+      const cardboardSavedM2 = Math.max(0, sumBaseBoardM2 - sumOptBoardM2);
+      const cardboardReductionPct = sumBaseBoardKg > 0 ? (cardboardSavedKg / sumBaseBoardKg) * 100 : 0;
+
+      state.batchEvaluations = evals;
+      state.batchSummary = {
+        orderCount: evals.length,
+        avgBaseVoid: sumBaseVoid / n,
+        avgOptVoid: sumOptVoid / n,
+        cardboardSavedKg,
+        cardboardSavedM2,
+        cardboardReductionPct,
+        totalOptBoardKg: sumOptBoardKg,
+        plasticAvoidedLiters: sumPlasticL,
+        plasticAvoidedKg: sumPlasticKg,
+        co2AvoidedKg: sumCo2Kg,
+        savedBoxVolL: sumSavedBoxVolL,
+        baseEuRate: baseEuPass / n,
+        optEuRate: optEuPass / n,
+        baseBoxCounts,
+        optBoxCounts,
+      };
+
+      // Update header dataset pill
+      document.getElementById('header-dataset-stat').textContent =
+        `${evals.length} Orders · ${catalog.length} Boxes`;
+    }
+
+    // =========================================================================
+    // 9. RENDER TAB 1: 3D BOX LAB
+    // =========================================================================
+
+    function getActiveLabOrder() {
+      if (state.labMode === 'build') {
+        const items = [];
+        for (const prod of PRODUCT_CATALOG) {
+          const qty = state.cartQuantities[prod.sku] || 0;
+          for (let q = 0; q < qty; q++) {
+            items.push({
+              itemId: `${prod.sku}-${q + 1}`,
+              sku: prod.sku,
+              emoji: prod.emoji,
+              name: qty > 1 ? `${prod.name} #${q + 1}` : prod.name,
+              L: prod.L,
+              W: prod.W,
+              H: prod.H,
+              weight: prod.weight,
+              fragile: prod.fragile,
+            });
+          }
+        }
+        for (const ci of state.customItems) {
+          items.push(ci);
+        }
+        return { orderId: 'CUSTOM-ORDER', items };
+      } else {
+        const found = state.orders.find(o => o.orderId === state.selectedSampleOrderId) || state.orders[0];
+        if (found) state.selectedSampleOrderId = found.orderId;
+        return found || { orderId: 'EMPTY', items: [] };
+      }
+    }
+
+    function renderSkuPickerList() {
+      const container = document.getElementById('sku-picker-list');
+      const rows = PRODUCT_CATALOG.map(prod => {
+        const qty = state.cartQuantities[prod.sku] || 0;
+        const activeBorder = qty > 0
+          ? 'border-emerald-500/40 bg-emerald-500/[0.06]'
+          : 'border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04]';
+        return `
+          <div class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 transition ${activeBorder}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm leading-none">${prod.emoji}</span>
+                <span class="text-xs font-semibold text-zinc-100 truncate">${prod.name}</span>
+                ${prod.fragile
+                  ? '<span class="shrink-0 text-[10px] font-medium px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Fragile</span>'
+                  : ''}
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400 mt-0.5">${prod.L}×${prod.W}×${prod.H} cm · ${prod.weight.toFixed(2)}kg</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-sku-dec="${prod.sku}" class="w-6 h-6 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] text-zinc-200 font-bold text-xs flex items-center justify-center transition ${qty === 0 ? 'opacity-35' : ''}">−</button>
+              <span class="w-5 text-center font-mono text-xs font-semibold ${qty > 0 ? 'text-emerald-300' : 'text-zinc-500'}">${qty}</span>
+              <button data-sku-inc="${prod.sku}" class="w-6 h-6 rounded-lg bg-white/[0.08] hover:bg-emerald-500 hover:text-zinc-950 text-zinc-100 font-bold text-xs flex items-center justify-center transition">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      // Also list user-added custom items with delete button
+      state.customItems.forEach((ci, idx) => {
+        rows.unshift(`
+          <div class="rounded-xl border border-cyan-500/35 bg-cyan-500/[0.06] px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm leading-none">✨</span>
+                <span class="text-xs font-semibold text-cyan-100 truncate">${ci.name}</span>
+                ${ci.fragile ? '<span class="text-[10px] font-medium px-1.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Fragile</span>' : ''}
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400 mt-0.5">${ci.L}×${ci.W}×${ci.H} cm · ${ci.weight.toFixed(2)}kg</div>
+            </div>
+            <button data-remove-custom="${idx}" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-medium transition">Remove</button>
+          </div>
+        `);
+      });
+
+      container.innerHTML = rows.join('');
+
+      container.querySelectorAll('[data-sku-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sku = btn.dataset.skuInc;
+          state.cartQuantities[sku] = Math.min(8, (state.cartQuantities[sku] || 0) + 1);
+          renderSkuPickerList();
+          updateLab3D(true);
+        });
+      });
+
+      container.querySelectorAll('[data-sku-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sku = btn.dataset.skuDec;
+          const cur = state.cartQuantities[sku] || 0;
+          if (cur > 0) {
+            state.cartQuantities[sku] = cur - 1;
+            renderSkuPickerList();
+            updateLab3D(true);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-remove-custom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.removeCustom, 10);
+          state.customItems.splice(idx, 1);
+          renderSkuPickerList();
+          updateLab3D(true);
+        });
+      });
+    }
+
+    function renderSampleOrderList() {
+      const listEl = document.getElementById('sample-order-list');
+      const query = (document.getElementById('sample-order-search').value || '').trim().toLowerCase();
+      document.getElementById('sample-order-count-pill').textContent = `${state.batchEvaluations.length} loaded`;
+
+      const filtered = state.batchEvaluations.filter(ev => {
+        if (!query) return true;
+        return (
+          ev.order.orderId.toLowerCase().includes(query) ||
+          ev.order.items.some(i => i.name.toLowerCase().includes(query))
+        );
+      });
+
+      listEl.innerHTML = filtered.slice(0, 80).map(ev => {
+        const active = ev.order.orderId === state.selectedSampleOrderId;
+        const preview = ev.order.items.slice(0, 2).map(i => i.name).join(', ') + (ev.order.items.length > 2 ? ` +${ev.order.items.length - 2}` : '');
+        return `
+          <button data-select-order="${ev.order.orderId}" class="w-full text-left px-3 py-2 rounded-xl border transition ${
+            active
+              ? 'bg-emerald-500/15 border-emerald-500/40'
+              : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05]'
+          }">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold ${active ? 'text-emerald-300' : 'text-zinc-200'}">${ev.order.orderId}</span>
+              <span class="font-mono text-[11px] text-emerald-400">-${ev.diff.voidDropPts.toFixed(0)}% air</span>
+            </div>
+            <div class="text-[11px] text-zinc-400 truncate mt-0.5">${ev.order.items.length} items · ${preview}</div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-select-order]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSampleOrderId = btn.dataset.selectOrder;
+          state.selectedBeforeBoxIdx = 0;
+          state.selectedAfterBoxIdx = 0;
+          renderSampleOrderList();
+          updateLab3D(true);
+        });
+      });
+    }
+
+    function updateLab3D(triggerDrop = true) {
+      const order = getActiveLabOrder();
+
+      if (!order || order.items.length === 0) {
+        document.getElementById('stat-void-old').textContent = '—';
+        document.getElementById('stat-void-new').textContent = '0%';
+        document.getElementById('stat-void-delta').textContent = 'Add items on the left to pack';
+        document.getElementById('stat-cardboard-g').textContent = '0g';
+        document.getElementById('stat-cardboard-pct').textContent = '0%';
+        document.getElementById('stat-plastic-l').textContent = '0.0 L';
+        document.getElementById('stat-plastic-g').textContent = '(0g LDPE)';
+        document.getElementById('stat-co2-sub').textContent = '0.00 kg CO₂e avoided';
+        document.getElementById('packing-breakdown-tbody').innerHTML = `
+          <tr><td colspan="6" class="py-8 text-center text-zinc-500">Add at least one item from the sidebar to start the 3D packing solver.</td></tr>
+        `;
+        if (sceneBefore) sceneBefore.renderPackedBox(null, 40, new Map(), false);
+        if (sceneAfter) sceneAfter.renderPackedBox(null, 40, new Map(), false);
+        return;
+      }
+
+      const base = packOrderBaseline(order.orderId, order.items, state.activeCatalog, state.fragilePadCm);
+      const opt = packOrderOptimized(order.orderId, order.items, state.activeCatalog, state.fragilePadCm);
+      const diff = compareOrderPair(base, opt);
+
+      // Clamp active box index for multi-box orders
+      state.selectedBeforeBoxIdx = Math.min(state.selectedBeforeBoxIdx, Math.max(0, base.packedBoxes.length - 1));
+      state.selectedAfterBoxIdx = Math.min(state.selectedAfterBoxIdx, Math.max(0, opt.packedBoxes.length - 1));
+
+      const activeBaseBox = base.packedBoxes[state.selectedBeforeBoxIdx];
+      const activeOptBox = opt.packedBoxes[state.selectedAfterBoxIdx];
+
+      // Consistent color map across both 3D viewports & breakdown table
+      const colorMap = new Map();
+      order.items.forEach((it, idx) => {
+        colorMap.set(it.itemId, ITEM_COLORS[idx % ITEM_COLORS.length]);
+      });
+
+      // Update Top 4 KPI Cards
+      document.getElementById('stat-void-old').textContent = `${(base.voidRatio * 100).toFixed(0)}%`;
+      document.getElementById('stat-void-new').textContent = `${(opt.voidRatio * 100).toFixed(0)}%`;
+      document.getElementById('stat-void-delta').textContent = diff.voidDropPts >= 0
+        ? `-${diff.voidDropPts.toFixed(1)} pts less wasted air`
+        : `${Math.abs(diff.voidDropPts).toFixed(1)} pts change`;
+
+      document.getElementById('stat-cardboard-g').textContent = `${Math.round(diff.cardboardSavedG)}g`;
+      document.getElementById('stat-cardboard-pct').textContent = `-${diff.cardboardReductionPct.toFixed(0)}%`;
+      document.getElementById('stat-cardboard-sub').textContent =
+        `${Math.round(base.totalCardboardKg * 1000)}g old → ${Math.round(opt.totalCardboardKg * 1000)}g optimal`;
+
+      document.getElementById('stat-plastic-l').textContent = `${diff.plasticAvoidedLiters.toFixed(1)} L`;
+      document.getElementById('stat-plastic-g').textContent = `(${Math.round(diff.plasticAvoidedKg * 1000)}g LDPE)`;
+      document.getElementById('stat-co2-sub').textContent = `-${diff.co2AvoidedKg.toFixed(2)} kg CO₂e avoided`;
+
+      const euOldBadge = base.euCompliant
+        ? '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PASSES</span>'
+        : '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">FAILS</span>';
+      const euNewBadge = opt.euCompliant
+        ? '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PASSES</span>'
+        : '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">NEEDS CUSTOM</span>';
+
+      document.getElementById('stat-eu-transition').innerHTML = `${euOldBadge}<span class="text-zinc-500 text-xs">→</span>${euNewBadge}`;
+      document.getElementById('stat-eu-sub').textContent = opt.euCompliant
+        ? 'Meets EU PPWR ≤40% empty-space cap'
+        : 'Try Smart Box Finder for tighter custom fit';
+
+      // Update Viewport Headers
+      document.getElementById('before-box-meta').textContent =
+        `${activeBaseBox.box.name} · ${activeBaseBox.box.L}×${activeBaseBox.box.W}×${activeBaseBox.box.H} cm · ${activeBaseBox.totalWeight.toFixed(2)}kg`;
+      document.getElementById('before-void-badge').textContent = `${(activeBaseBox.voidRatio * 100).toFixed(0)}% Air`;
+
+      document.getElementById('after-box-meta').textContent =
+        `${activeOptBox.box.name} · ${activeOptBox.box.L}×${activeOptBox.box.W}×${activeOptBox.box.H} cm · ${activeOptBox.totalWeight.toFixed(2)}kg`;
+      document.getElementById('after-void-badge').textContent = `${(activeOptBox.voidRatio * 100).toFixed(0)}% Air`;
+      document.getElementById('after-void-badge').className = activeOptBox.euCompliant
+        ? 'font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+        : 'font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30';
+
+      // Multi-Box Switcher Pills (if order split across >1 box due to weight/volume)
+      const renderMiniTabs = (elId, count, activeIdx, onPick) => {
+        const el = document.getElementById(elId);
+        if (count <= 1) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = Array.from({ length: count }, (_, idx) => `
+          <button data-box-idx="${idx}" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border transition ${
+            idx === activeIdx
+              ? 'bg-white/15 text-white border-white/25'
+              : 'bg-black/30 text-zinc-400 border-white/10 hover:text-zinc-200'
+          }">#${idx + 1}</button>
+        `).join('');
+        el.querySelectorAll('[data-box-idx]').forEach(btn => {
+          btn.addEventListener('click', () => onPick(parseInt(btn.dataset.boxIdx, 10)));
+        });
+      };
+
+      renderMiniTabs('before-box-tabs', base.packedBoxes.length, state.selectedBeforeBoxIdx, (i) => {
+        state.selectedBeforeBoxIdx = i;
+        updateLab3D(false);
+      });
+      renderMiniTabs('after-box-tabs', opt.packedBoxes.length, state.selectedAfterBoxIdx, (i) => {
+        state.selectedAfterBoxIdx = i;
+        updateLab3D(false);
+      });
+
+      // LOCKED 1:1 3D SPATIAL SCALE ACROSS BOTH VIEWPORTS
+      const sharedMaxDim = Math.max(
+        activeBaseBox.box.L, activeBaseBox.box.W, activeBaseBox.box.H,
+        activeOptBox.box.L, activeOptBox.box.W, activeOptBox.box.H
+      );
+
+      if (sceneBefore && sceneAfter) {
+        sceneBefore.renderPackedBox(activeBaseBox, sharedMaxDim, colorMap, triggerDrop);
+        sceneAfter.renderPackedBox(activeOptBox, sharedMaxDim, colorMap, triggerDrop);
+      }
+
+      // Render Breakdown Table
+      document.getElementById('breakdown-order-label').textContent = order.orderId;
+      document.getElementById('breakdown-weight-label').textContent =
+        `Total Weight: ${opt.totalWeight.toFixed(2)} kg · ${opt.boxCount} Carton${opt.boxCount > 1 ? 's' : ''}`;
+
+      const rows = [];
+      opt.packedBoxes.forEach((pb, bIdx) => {
+        pb.placed.forEach((p) => {
+          const swatch = colorMap.get(p.item.itemId) || '#3B82F6';
+          rows.push(`
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-2.5 px-4 font-medium text-zinc-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-[4px] shrink-0 ring-1 ring-white/20" style="background:${swatch}"></span>
+                  <span>${p.item.emoji || '📦'} ${p.item.name}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-4 font-mono text-zinc-300">Box ${bIdx + 1} · ${pb.box.name}</td>
+              <td class="py-2.5 px-4 font-mono text-zinc-400">${p.item.L} × ${p.item.W} × ${p.item.H}</td>
+              <td class="py-2.5 px-4 font-mono text-zinc-200">${p.dx.toFixed(1)} × ${p.dy.toFixed(1)} × ${p.dz.toFixed(1)}</td>
+              <td class="py-2.5 px-4 font-mono text-emerald-300">(${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)})</td>
+              <td class="py-2.5 px-4">
+                ${p.item.fragile
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[11px]">+${p.pad.toFixed(1)} cm Bubble Wrap</span>`
+                  : `<span class="text-zinc-500">Standard</span>`
+                }
+              </td>
+            </tr>
+          `);
+        });
+      });
+      document.getElementById('packing-breakdown-tbody').innerHTML = rows.join('');
+    }
+
+    // =========================================================================
+    // 10. RENDER TAB 2: WASTE IMPACT & CHART.JS VISUALIZATIONS
+    // =========================================================================
+
+    // Custom Chart.js vertical dashed 40% EU threshold plugin
+    const euThresholdPlugin = {
+      id: 'euThresholdLine',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        // Bucket index 3 is "30-40%", index 4 is "40-50%", so 40% sits precisely at x = 3.5
+        const xPos = scales.x.getPixelForValue(3.5);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#F59E0B';
+        ctx.moveTo(xPos, chartArea.top);
+        ctx.lineTo(xPos, chartArea.bottom);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.lineWidth = 1;
+        const label = 'EU 40% Max Cap';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(label).width + 14;
+        const rx = Math.min(chartArea.right - tw - 4, xPos + 6);
+        const ry = chartArea.top + 6;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, tw, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FCD34D';
+        ctx.fillText(label, rx + 7, ry + 15);
+        ctx.restore();
+      },
+    };
+
+    function updateAnnualSimulator() {
+      const s = state.batchSummary;
+      if (!s || s.orderCount === 0) return;
+
+      const annualOrders = parseInt(document.getElementById('annual-orders-slider').value, 10);
+      const scale = annualOrders / s.orderCount;
+
+      const annBoardKg = s.cardboardSavedKg * scale;
+      const annPlasticL = s.plasticAvoidedLiters * scale;
+      const annPlasticKg = s.plasticAvoidedKg * scale;
+      const annCo2Kg = s.co2AvoidedKg * scale;
+      const annBoxVolSavedL = s.savedBoxVolL * scale;
+
+      // Realistic unit cost estimate: $1.85/kg corrugated + $0.04/L air pillows + $0.025/L DIM shipping savings
+      const annCostUsd = (annBoardKg * 1.85) + (annPlasticL * 0.04) + (annBoxVolSavedL * 0.025);
+
+      document.getElementById('annual-orders-display').textContent = `${fmtNum(annualOrders)} orders/yr`;
+      document.getElementById('ann-board').textContent = `${fmtNum(annBoardKg)} kg`;
+      document.getElementById('ann-board-sub').textContent = `${(annBoardKg / 1000).toFixed(1)} metric tons of board`;
+      document.getElementById('ann-plastic').textContent = `${fmtNum(annPlasticL)} L`;
+      document.getElementById('ann-plastic-sub').textContent = `${fmtNum(annPlasticKg)} kg virgin LDPE avoided`;
+      document.getElementById('ann-co2').textContent = annCo2Kg >= 1000
+        ? `${(annCo2Kg / 1000).toFixed(1)} t CO₂e`
+        : `${fmtNum(annCo2Kg)} kg CO₂e`;
+      document.getElementById('ann-co2-sub').textContent = `${fmtNum(annCo2Kg)} kg lifecycle CO₂e`;
+      document.getElementById('ann-cost').textContent = `$${fmtNum(annCostUsd)}`;
+    }
+
+    function renderImpactTab() {
+      const s = state.batchSummary;
+      if (!s) return;
+
+      document.getElementById('impact-subtitle').textContent =
+        `Measured across ${s.orderCount} multi-item e-commerce orders comparing traditional manual boxing vs. PackFit 3D.`;
+
+      document.getElementById('imp-void-old').textContent = `${(s.avgBaseVoid * 100).toFixed(1)}%`;
+      document.getElementById('imp-void-new').textContent = `${(s.avgOptVoid * 100).toFixed(1)}%`;
+      document.getElementById('imp-void-delta').textContent =
+        `-${((s.avgBaseVoid - s.avgOptVoid) * 100).toFixed(1)} percentage points`;
+
+      document.getElementById('imp-board-kg').textContent = `${s.cardboardSavedKg.toFixed(1)} kg`;
+      document.getElementById('imp-board-pct').textContent = `-${s.cardboardReductionPct.toFixed(0)}%`;
+      document.getElementById('imp-board-m2').textContent = `${s.cardboardSavedM2.toFixed(1)} m² corrugated board avoided`;
+
+      document.getElementById('imp-plastic-l').textContent = `${fmtNum(s.plasticAvoidedLiters)} L`;
+      document.getElementById('imp-plastic-kg').textContent = `${s.plasticAvoidedKg.toFixed(1)} kg virgin LDPE film avoided`;
+
+      document.getElementById('imp-eu-old').textContent = `${(s.baseEuRate * 100).toFixed(0)}%`;
+      document.getElementById('imp-eu-new').textContent = `${(s.optEuRate * 100).toFixed(0)}%`;
+      document.getElementById('imp-eu-delta').textContent =
+        `+${((s.optEuRate - s.baseEuRate) * 100).toFixed(0)} pts more compliant parcels`;
+
+      updateAnnualSimulator();
+
+      // Chart 1: Empty-Space (%) Distribution Histogram
+      const buckets = ['0-10%', '10-20%', '20-30%', '30-40%', '40-50%', '50-60%', '60-70%', '70-80%', '80-90%', '90%+'];
+      const baseBins = new Array(10).fill(0);
+      const optBins = new Array(10).fill(0);
+
+      for (const ev of state.batchEvaluations) {
+        const bIdx = Math.min(9, Math.floor(ev.base.voidRatio * 10));
+        const oIdx = Math.min(9, Math.floor(ev.opt.voidRatio * 10));
+        baseBins[bIdx]++;
+        optBins[oIdx]++;
+      }
+
+      const histCtx = document.getElementById('chart-void-hist').getContext('2d');
+      if (chartVoidHist) chartVoidHist.destroy();
+      chartVoidHist = new Chart(histCtx, {
+        type: 'bar',
+        data: {
+          labels: buckets,
+          datasets: [
+            {
+              label: 'Old Warehouse Boxes',
+              data: baseBins,
+              backgroundColor: 'rgba(244, 63, 94, 0.62)',
+              borderColor: '#F43F5E',
+              borderWidth: 1,
+              borderRadius: 5,
+            },
+            {
+              label: 'PackFit 3D Optimal',
+              data: optBins,
+              backgroundColor: 'rgba(16, 185, 129, 0.72)',
+              borderColor: '#10B981',
+              borderWidth: 1,
+              borderRadius: 5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#D4D4D8', font: { family: 'Inter', size: 12 }, usePointStyle: true, padding: 16 },
+            },
+            tooltip: {
+              backgroundColor: '#18181F',
+              borderColor: 'rgba(255,255,255,0.12)',
+              borderWidth: 1,
+              titleColor: '#F4F4F5',
+              bodyColor: '#D4D4D8',
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.04)' },
+              ticks: { color: '#A1A1AA', font: { family: 'JetBrains Mono', size: 10 } },
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: { color: '#A1A1AA', font: { family: 'JetBrains Mono', size: 11 } },
+              title: { display: true, text: 'Orders', color: '#71717A', font: { size: 11 } },
+            },
+          },
+        },
+        plugins: [euThresholdPlugin],
+      });
+
+      // Chart 2: Box Size Utilization Shift
+      const boxLabels = state.activeCatalog.map(b => b.name);
+      const baseUsage = boxLabels.map(name => s.baseBoxCounts[name] || 0);
+      const optUsage = boxLabels.map(name => s.optBoxCounts[name] || 0);
+
+      const usageCtx = document.getElementById('chart-box-usage').getContext('2d');
+      if (chartBoxUsage) chartBoxUsage.destroy();
+      chartBoxUsage = new Chart(usageCtx, {
+        type: 'bar',
+        data: {
+          labels: boxLabels,
+          datasets: [
+            {
+              label: 'Old Warehouse Usage',
+              data: baseUsage,
+              backgroundColor: 'rgba(244, 63, 94, 0.58)',
+              borderColor: '#F43F5E',
+              borderWidth: 1,
+              borderRadius: 5,
+            },
+            {
+              label: 'PackFit 3D Usage',
+              data: optUsage,
+              backgroundColor: 'rgba(16, 185, 129, 0.72)',
+              borderColor: '#10B981',
+              borderWidth: 1,
+              borderRadius: 5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#D4D4D8', font: { family: 'Inter', size: 12 }, usePointStyle: true, padding: 16 },
+            },
+            tooltip: {
+              backgroundColor: '#18181F',
+              borderColor: 'rgba(255,255,255,0.12)',
+              borderWidth: 1,
+              titleColor: '#F4F4F5',
+              bodyColor: '#D4D4D8',
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.04)' },
+              ticks: { color: '#A1A1AA', font: { family: 'Inter', size: 10 }, maxRotation: 28, minRotation: 0 },
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: { color: '#A1A1AA', font: { family: 'JetBrains Mono', size: 11 } },
+              title: { display: true, text: 'Cartons Shipped', color: '#71717A', font: { size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // 11. RENDER TAB 3: SMART BOX FINDER (K-MEANS++)
+    // =========================================================================
+
+    function renderFinderTab() {
+      const k = state.kmeansK;
+      document.getElementById('kmeans-k-display').textContent = `${k} Boxes`;
+
+      const res = runKMeansCatalogOptimizer(state.orders, k, state.fragilePadCm);
+      state.latestFinderResult = res;
+
+      const stdSummary = state.batchSummary;
+      document.getElementById('finder-avg-void').textContent = `${(res.avgVoid * 100).toFixed(1)}%`;
+      document.getElementById('finder-void-vs-std').textContent =
+        `vs. ${(stdSummary.avgOptVoid * 100).toFixed(1)}% active catalog`;
+
+      document.getElementById('finder-board-kg').textContent = `${res.totalBoardKg.toFixed(1)} kg`;
+      document.getElementById('finder-board-vs-std').textContent =
+        `across ${state.orders.length} orders`;
+
+      document.getElementById('finder-eu-rate').textContent = `${(res.euComplianceRate * 100).toFixed(0)}%`;
+      document.getElementById('finder-eu-vs-std').textContent =
+        res.euComplianceRate >= 0.85 ? 'Exceeds EU PPWR target' : 'Tighter fit with higher K';
+
+      const totalCartonsUsed = Math.max(1, Object.values(res.usageCounts).reduce((a, b) => a + b, 0));
+
+      document.getElementById('finder-boxes-tbody').innerHTML = res.recommendedBoxes.map((b) => {
+        const volL = (b.L * b.W * b.H) / 1000;
+        const boardG = Math.round(calcCardboardMassKg(b) * 1000);
+        const used = res.usageCounts[b.id] || 0;
+        const sharePct = (used / totalCartonsUsed) * 100;
+        return `
+          <tr class="hover:bg-white/[0.02] transition">
+            <td class="py-3 px-5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${b.id}</span>
+                <span class="font-semibold text-zinc-100">${b.name}</span>
+              </div>
+            </td>
+            <td class="py-3 px-5 font-mono text-white font-semibold">${b.L} × ${b.W} × ${b.H} cm</td>
+            <td class="py-3 px-5 font-mono text-zinc-300">${volL.toFixed(1)} L</td>
+            <td class="py-3 px-5 font-mono text-zinc-300">${b.maxWeight.toFixed(1)} kg</td>
+            <td class="py-3 px-5 font-mono text-zinc-400">${boardG} g</td>
+            <td class="py-3 px-5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-24 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full" style="width:${Math.min(100, sharePct).toFixed(1)}%"></div>
+                </div>
+                <span class="font-mono text-zinc-300">${sharePct.toFixed(0)}% <span class="text-zinc-500">(${used})</span></span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. RENDER TAB 4: CSV BATCH TOOL
+    // =========================================================================
+
+    function renderCsvTab() {
+      const query = state.csvSearch.trim().toLowerCase();
+      const filtered = state.batchEvaluations.filter(ev => {
+        if (state.csvFilter === 'pass' && !ev.opt.euCompliant) return false;
+        if (state.csvFilter === 'fail' && ev.opt.euCompliant) return false;
+        if (!query) return true;
+        return (
+          ev.order.orderId.toLowerCase().includes(query) ||
+          ev.base.primaryBoxName.toLowerCase().includes(query) ||
+          ev.opt.primaryBoxName.toLowerCase().includes(query)
+        );
+      });
+
+      document.getElementById('csv-table-count').textContent = `${filtered.length} of ${state.batchEvaluations.length} orders`;
+
+      const tbody = document.getElementById('csv-manifest-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-zinc-500">No orders match the current filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(ev => `
+        <tr class="hover:bg-white/[0.025] transition">
+          <td class="py-2.5 px-4 font-mono font-semibold text-zinc-100">${ev.order.orderId}</td>
+          <td class="py-2.5 px-4 font-mono text-zinc-400">${ev.order.items.length}</td>
+          <td class="py-2.5 px-4 text-zinc-400">${ev.base.primaryBoxName}</td>
+          <td class="py-2.5 px-4 text-emerald-300 font-medium">${ev.opt.primaryBoxName}</td>
+          <td class="py-2.5 px-4 font-mono">
+            <span class="text-rose-400">${(ev.base.voidRatio * 100).toFixed(0)}%</span>
+            <span class="text-zinc-600 mx-1">→</span>
+            <span class="text-white font-semibold">${(ev.opt.voidRatio * 100).toFixed(0)}%</span>
+          </td>
+          <td class="py-2.5 px-4 font-mono text-emerald-400">+${Math.round(ev.diff.cardboardSavedG)}g</td>
+          <td class="py-2.5 px-4">
+            ${ev.opt.euCompliant
+              ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PASS</span>'
+              : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">FAIL</span>'
+            }
+          </td>
+          <td class="py-2.5 px-4 text-right">
+            <button data-inspect-3d="${ev.order.orderId}" class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-emerald-500 hover:text-zinc-950 text-zinc-200 font-medium text-[11px] transition">
+              Inspect 3D →
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-inspect-3d]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSampleOrderId = btn.dataset.inspect3d;
+          state.selectedBeforeBoxIdx = 0;
+          state.selectedAfterBoxIdx = 0;
+          setLabMode('sample');
+          switchTab('lab');
+          showToast(`Loaded ${state.selectedSampleOrderId} in 3D Box Lab`, 'info');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 13. NAVIGATION & EVENT WIRING
+    // =========================================================================
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      // Toggle visible sections
+      ['lab', 'impact', 'finder', 'csv'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      // Style active nav buttons (both desktop & mobile)
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.add('bg-white/[0.10]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-zinc-400');
+          const icon = btn.querySelector('svg');
+          if (icon) icon.classList.add('text-emerald-400');
+        } else {
+          btn.classList.remove('bg-white/[0.10]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-zinc-400');
+          const icon = btn.querySelector('svg');
+          if (icon) icon.classList.remove('text-emerald-400');
+        }
+      });
+
+      // Ensure canvases & charts resize cleanly after becoming visible
+      if (tabName === 'lab') {
+        requestAnimationFrame(() => {
+          if (sceneBefore) sceneBefore.resize();
+          if (sceneAfter) sceneAfter.resize();
+          updateLab3D(false);
+        });
+      } else if (tabName === 'impact') {
+        requestAnimationFrame(() => renderImpactTab());
+      } else if (tabName === 'finder') {
+        renderFinderTab();
+      } else if (tabName === 'csv') {
+        renderCsvTab();
+      }
+    }
+
+    function setLabMode(mode) {
+      state.labMode = mode;
+      const buildBtn = document.getElementById('mode-build-btn');
+      const sampleBtn = document.getElementById('mode-sample-btn');
+      const buildPanel = document.getElementById('panel-build-order');
+      const samplePanel = document.getElementById('panel-sample-order');
+
+      if (mode === 'build') {
+        buildBtn.className = 'px-2.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        sampleBtn.className = 'px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200 border border-transparent';
+        buildPanel.classList.remove('hidden');
+        samplePanel.classList.add('hidden');
+      } else {
+        sampleBtn.className = 'px-2.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        buildBtn.className = 'px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200 border border-transparent';
+        samplePanel.classList.remove('hidden');
+        buildPanel.classList.add('hidden');
+        renderSampleOrderList();
+      }
+      updateLab3D(true);
+    }
+
+    function wireAllEvents() {
+      // Tab navigation
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Lab mode toggles
+      document.getElementById('mode-build-btn').addEventListener('click', () => setLabMode('build'));
+      document.getElementById('mode-sample-btn').addEventListener('click', () => setLabMode('sample'));
+
+      // Reset cart
+      document.getElementById('btn-reset-cart').addEventListener('click', () => {
+        state.cartQuantities = { 'SKU-HP': 1, 'SKU-BK': 1, 'SKU-MG': 1 };
+        state.customItems = [];
+        renderSkuPickerList();
+        updateLab3D(true);
+        showToast('Order cart reset to default 3-item demo', 'info');
+      });
+
+      // Collapsible custom item form
+      document.getElementById('toggle-custom-item-btn').addEventListener('click', () => {
+        const form = document.getElementById('custom-item-form');
+        const chev = document.getElementById('custom-item-chevron');
+        form.classList.toggle('hidden');
+        chev.classList.toggle('rotate-180');
+      });
+
+      document.getElementById('custom-item-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ci-name').value.trim() || 'Custom Item';
+        const L = parseFloat(document.getElementById('ci-l').value);
+        const W = parseFloat(document.getElementById('ci-w').value);
+        const H = parseFloat(document.getElementById('ci-h').value);
+        const weight = parseFloat(document.getElementById('ci-weight').value);
+        const fragile = document.getElementById('ci-fragile').checked;
+
+        if (isNaN(L) || isNaN(W) || isNaN(H) || isNaN(weight) || L <= 0 || W <= 0 || H <= 0) {
+          showToast('Please enter valid positive item dimensions.', 'error');
+          return;
+        }
+
+        state.customItems.push({
+          itemId: `CUSTOM-${Date.now()}`,
+          emoji: fragile ? '🛡️' : '📦',
+          name,
+          L,
+          W,
+          H,
+          weight,
+          fragile,
+        });
+        document.getElementById('ci-name').value = '';
+        renderSkuPickerList();
+        updateLab3D(true);
+        showToast(`Added "${name}" and re-packed in 3D`, 'success');
+      });
+
+      // Sample order list navigation
+      document.getElementById('sample-order-search').addEventListener('input', () => renderSampleOrderList());
+
+      document.getElementById('btn-prev-order').addEventListener('click', () => {
+        const idx = state.orders.findIndex(o => o.orderId === state.selectedSampleOrderId);
+        const prev = (idx - 1 + state.orders.length) % state.orders.length;
+        state.selectedSampleOrderId = state.orders[prev].orderId;
+        state.selectedBeforeBoxIdx = 0;
+        state.selectedAfterBoxIdx = 0;
+        renderSampleOrderList();
+        updateLab3D(true);
+      });
+
+      document.getElementById('btn-next-order').addEventListener('click', () => {
+        const idx = state.orders.findIndex(o => o.orderId === state.selectedSampleOrderId);
+        const next = (idx + 1) % state.orders.length;
+        state.selectedSampleOrderId = state.orders[next].orderId;
+        state.selectedBeforeBoxIdx = 0;
+        state.selectedAfterBoxIdx = 0;
+        renderSampleOrderList();
+        updateLab3D(true);
+      });
+
+      document.getElementById('btn-best-savings-order').addEventListener('click', () => {
+        if (!state.batchEvaluations.length) return;
+        const best = [...state.batchEvaluations].sort((a, b) => b.diff.cardboardSavedG - a.diff.cardboardSavedG)[0];
+        state.selectedSampleOrderId = best.order.orderId;
+        state.selectedBeforeBoxIdx = 0;
+        state.selectedAfterBoxIdx = 0;
+        renderSampleOrderList();
+        updateLab3D(true);
+        showToast(`Jumped to top saver: ${best.order.orderId} (+${Math.round(best.diff.cardboardSavedG)}g saved)`, 'success');
+      });
+
+      // Fragile Cushioning Slider
+      document.getElementById('fragile-pad-slider').addEventListener('input', (e) => {
+        state.fragilePadCm = parseFloat(e.target.value);
+        document.getElementById('fragile-pad-value').textContent = `+${state.fragilePadCm.toFixed(1)} cm`;
+        recomputeBatch();
+        updateLab3D(false);
+        if (state.activeTab === 'impact') renderImpactTab();
+        if (state.activeTab === 'finder') renderFinderTab();
+        if (state.activeTab === 'csv') renderCsvTab();
+      });
+
+      // 3D Studio Controls
+      document.getElementById('btn-replay-anim').addEventListener('click', () => {
+        if (sceneBefore) sceneBefore.replayDrop();
+        if (sceneAfter) sceneAfter.replayDrop();
+      });
+
+      document.getElementById('btn-toggle-exploded').addEventListener('click', (e) => {
+        state.explodedView = !state.explodedView;
+        if (sceneBefore) sceneBefore.setExploded(state.explodedView);
+        if (sceneAfter) sceneAfter.setExploded(state.explodedView);
+        const btn = e.currentTarget;
+        btn.className = state.explodedView
+          ? 'flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-medium text-amber-300 transition'
+          : 'flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-zinc-300 transition';
+      });
+
+      document.getElementById('btn-toggle-rotate').addEventListener('click', (e) => {
+        state.autoRotate = !state.autoRotate;
+        if (sceneBefore) sceneBefore.setAutoRotate(state.autoRotate);
+        if (sceneAfter) sceneAfter.setAutoRotate(state.autoRotate);
+        const btn = e.currentTarget;
+        btn.className = state.autoRotate
+          ? 'flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-emerald-300 transition'
+          : 'flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-zinc-300 transition';
+      });
+
+      // Annual Scale Simulator Slider
+      document.getElementById('annual-orders-slider').addEventListener('input', () => updateAnnualSimulator());
+
+      // Smart Box Finder Slider + Apply/Reset
+      document.getElementById('kmeans-k-slider').addEventListener('input', (e) => {
+        state.kmeansK = parseInt(e.target.value, 10);
+        renderFinderTab();
+      });
+
+      document.getElementById('btn-apply-custom-catalog').addEventListener('click', () => {
+        if (!state.latestFinderResult) renderFinderTab();
+        state.activeCatalog = [...state.latestFinderResult.recommendedBoxes];
+        state.isCustomCatalog = true;
+        const badge = document.getElementById('custom-catalog-badge');
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        document.getElementById('custom-catalog-badge-text').textContent = `Custom ${state.activeCatalog.length}-Box Catalog Active`;
+
+        recomputeBatch();
+        updateLab3D(true);
+        showToast(`Applied ${state.activeCatalog.length} custom K-Means++ boxes across all tabs!`, 'success');
+        switchTab('lab');
+      });
+
+      document.getElementById('btn-reset-standard-catalog').addEventListener('click', () => {
+        state.activeCatalog = [...STANDARD_BOX_CATALOG];
+        state.isCustomCatalog = false;
+        const badge = document.getElementById('custom-catalog-badge');
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+
+        recomputeBatch();
+        renderFinderTab();
+        updateLab3D(true);
+        showToast('Restored standard 8-box warehouse catalog', 'info');
+      });
+
+      // CSV Upload Dropzone & File Input
+      const dropzone = document.getElementById('csv-dropzone');
+      const fileInput = document.getElementById('csv-file-input');
+      const statusEl = document.getElementById('csv-upload-status');
+
+      const handleCsvFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsedOrders = parseCSV(String(reader.result || ''));
+            state.orders = parsedOrders;
+            state.isCustomOrders = true;
+            state.selectedSampleOrderId = parsedOrders[0].orderId;
+            recomputeBatch();
+            renderCsvTab();
+            renderSampleOrderList();
+            document.getElementById('btn-reset-orders-csv').classList.remove('hidden');
+
+            statusEl.className = 'mt-3 text-xs font-medium text-emerald-300';
+            statusEl.textContent = `✓ Successfully imported ${parsedOrders.length} orders from "${file.name}"`;
+            statusEl.classList.remove('hidden');
+            showToast(`Loaded ${parsedOrders.length} orders from CSV!`, 'success');
+          } catch (err) {
+            statusEl.className = 'mt-3 text-xs font-medium text-rose-300';
+            statusEl.textContent = `✕ Upload error: ${err.message}`;
+            statusEl.classList.remove('hidden');
+            showToast(err.message, 'error');
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        handleCsvFile(e.target.files[0]);
+        fileInput.value = '';
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-emerald-400', 'bg-emerald-500/[0.06]');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-emerald-400', 'bg-emerald-500/[0.06]');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-emerald-400', 'bg-emerald-500/[0.06]');
+        if (e.dataTransfer.files.length > 0) handleCsvFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('btn-reset-orders-csv').addEventListener('click', () => {
+        state.orders = generateSyntheticOrders(200, 202604);
+        state.isCustomOrders = false;
+        state.selectedSampleOrderId = 'ORD-1003';
+        document.getElementById('btn-reset-orders-csv').classList.add('hidden');
+        statusEl.classList.add('hidden');
+        recomputeBatch();
+        renderCsvTab();
+        renderSampleOrderList();
+        showToast('Restored built-in 200 sample e-commerce orders', 'info');
+      });
+
+      // Download Sample Orders CSV
+      document.getElementById('btn-download-sample-csv').addEventListener('click', () => {
+        const lines = ['order_id,item_id,name,length,width,height,weight,fragile'];
+        for (const o of state.orders) {
+          for (const it of o.items) {
+            lines.push(`${o.orderId},${it.itemId},"${it.name.replace(/"/g, '""')}",${it.L},${it.W},${it.H},${it.weight},${it.fragile}`);
+          }
+        }
+        downloadFile('packfit_sample_orders.csv', lines.join('\n'));
+        showToast('Downloaded sample orders CSV', 'success');
+      });
+
+      // Export Optimized Packing Manifest CSV
+      document.getElementById('btn-export-manifest-csv').addEventListener('click', () => {
+        const lines = [
+          'order_id,item_count,old_box,packfit_3d_box,box_count,old_empty_air_pct,new_empty_air_pct,cardboard_saved_g,plastic_avoided_liters,co2_avoided_kg,eu_40pct_pass',
+        ];
+        for (const ev of state.batchEvaluations) {
+          lines.push([
+            ev.order.orderId,
+            ev.order.items.length,
+            `"${ev.base.primaryBoxName}"`,
+            `"${ev.opt.primaryBoxName}"`,
+            ev.opt.boxCount,
+            (ev.base.voidRatio * 100).toFixed(1),
+            (ev.opt.voidRatio * 100).toFixed(1),
+            ev.diff.cardboardSavedG.toFixed(1),
+            ev.diff.plasticAvoidedLiters.toFixed(2),
+            ev.diff.co2AvoidedKg.toFixed(3),
+            ev.opt.euCompliant ? 'PASS' : 'FAIL',
+          ].join(','));
+        }
+        downloadFile('packfit_3d_optimized_manifest.csv', lines.join('\n'));
+        showToast('Exported optimized packing manifest CSV', 'success');
+      });
+
+      // CSV table search & filter pills
+      document.getElementById('csv-search-input').addEventListener('input', (e) => {
+        state.csvSearch = e.target.value;
+        renderCsvTab();
+      });
+
+      document.querySelectorAll('.csv-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.csvFilter = btn.dataset.filter;
+          document.querySelectorAll('.csv-filter-btn').forEach(b => {
+            const active = b.dataset.filter === state.csvFilter;
+            b.className = active
+              ? 'csv-filter-btn px-2.5 py-1 rounded-md bg-white/[0.10] text-white font-medium'
+              : 'csv-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200';
+          });
+          renderCsvTab();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION & ANIMATION LOOP (WINDOW ONLOAD SAFE)
+    // =========================================================================
+
+    function bootApplication() {
+      try {
+        // Render crisp Lucide icons
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        // Generate deterministic 200-order e-commerce dataset
+        state.orders = generateSyntheticOrders(200, 202604);
+        recomputeBatch();
+
+        // Mount dual Three.js WebGL viewports
+        sceneBefore = new BoxScene3D(document.getElementById('viewport-before'), 0xF43F5E);
+        sceneAfter = new BoxScene3D(document.getElementById('viewport-after'), 0x10B981);
+
+        // Render initial UI controls & 3D hero scene
+        renderSkuPickerList();
+        wireAllEvents();
+        updateLab3D(true);
+
+        // Start unified 60fps animation loop
+        const animate = (now) => {
+          requestAnimationFrame(animate);
+          if (state.activeTab === 'lab') {
+            if (sceneBefore) sceneBefore.tick(now);
+            if (sceneAfter) sceneAfter.tick(now);
+          }
+        };
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.error('PackFit 3D boot error:', err);
+        showToast(`Initialization error: ${err.message}`, 'error');
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      bootApplication();
+    } else {
+      window.addEventListener('load', bootApplication);
+    }
+  </script>
+</body>
+</html>
