@@ -2,8 +2,8 @@
 
 **Built for Arbiter Hacks V1 · Theme Track: Rethinking Waste**
 
-> **Live Web App:** `https://your-packfit-3d-url.streamlit.app` *(replace after Streamlit Cloud deploy)*  
-> **Demo Video:** `https://youtu.be/your-video-id` *(replace after uploading)*
+> **Live Web App:**  https://sagar-aryal.github.io/packfit-3d/ 
+> **Demo Video:** https://www.youtube.com/watch?v=yAiX699sMa8
 
 PackFit 3D reduces e-commerce packaging waste **at the source** by replacing oversized shipping cartons and plastic air-pillow filler with mathematically right-sized boxes. Warehouse teams upload customer order CSVs to run a 3D extreme-point bin-packing engine, audit shipments against the **40% empty-space cap**, inspect Before-vs-After cartons in interactive 3D, and generate custom box catalogs tailored to their product mix.
 
